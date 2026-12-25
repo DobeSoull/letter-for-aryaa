@@ -505,6 +505,109 @@
       .wa-row { grid-template-columns: 36px 1fr 98px; font-size: 0.76rem; }
       .scene-tag { font-size: 0.68rem; padding: 5px 9px; }
     }
+
+    /* ── Ending Video Sequence Overlay ────────────────── */
+    #ending-video-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: clamp(20px, 4vw, 44px);
+      background: radial-gradient(circle at 50% 40%, #2a1419 0%, #120908 72%, #080404 100%);
+      color: var(--ink);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #ending-video-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .ending-stage {
+      width: 100%;
+      max-width: 820px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+      animation: endingFadeUp 0.6s ease both;
+    }
+    .ending-stage.active {
+      display: flex;
+    }
+    @keyframes endingFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ending-opening-text {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.7rem, 4.4vw, 3.1rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: #fff6e9;
+      max-width: 680px;
+    }
+    .ending-video-wrap {
+      width: 100%;
+      max-width: min(86vw, 760px);
+      max-height: 70dvh;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,246,233,0.18);
+      background: #000;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+    }
+    #ending-video {
+      display: block;
+      width: 100%;
+      max-height: 70dvh;
+      object-fit: contain;
+      background: #000;
+    }
+    .ending-after-line1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.75rem, 4.5vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: #fff6e9;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .ending-after-line2 {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: clamp(1.45rem, 3.6vw, 2.45rem);
+      color: var(--gold);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .ending-after-line1.show,
+    .ending-after-line2.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .ending-close-x {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: max(18px, env(safe-area-inset-right));
+      z-index: 125;
+    }
+    .ending-note {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -807,7 +910,8 @@
             <div class="tile"><strong>15 days</strong><span>best streak</span></div>
           </div>
           <div class="cta-row">
-            <button class="btn btn-gold" id="replay-all-btn">↻ Replay</button>
+            <button class="btn btn-gold" id="open-ending-btn">▶ One Last Thing…</button>
+            <button class="btn" id="replay-all-btn">↻ Replay</button>
             <a class="btn" href="Vibhu%20and%20aarya%20Wrapped.html">Vibhu &amp; Aarya Wrapped</a>
             <a class="btn" href="index.html">Back to Portal</a>
           </div>
@@ -827,6 +931,36 @@
 
   <audio id="bg-audio" src="assets/song.mp3" loop preload="auto"></audio>
 
+  <!-- Ending Video Overlay -->
+  <div id="ending-video-overlay" aria-hidden="true">
+    <button class="hud-pill ending-close-x" id="ending-close-btn">✕ Close</button>
+
+    <div class="ending-stage" id="ending-opening">
+      <div class="ending-note">Before you leave…</div>
+      <div class="ending-opening-text">wanna see how was it ?? our first time</div>
+      <div class="cta-row" style="justify-content:center;">
+        <button class="btn btn-gold" id="play-ending-video-btn">▶ Yes, show me</button>
+        <button class="btn" id="ending-back-btn">Back to summary</button>
+      </div>
+    </div>
+
+    <div class="ending-stage" id="ending-player">
+      <div class="ending-video-wrap">
+        <video id="ending-video" src="assets/how_was_it.mp4" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+
+    <div class="ending-stage" id="ending-after">
+      <div class="ending-after-line1" id="ending-line-1">did you know i loved it</div>
+      <div class="ending-after-line2" id="ending-line-2">again when ??? heheh</div>
+      <div class="cta-row" style="justify-content:center; margin-top: 12px;">
+        <button class="btn btn-gold" id="rewatch-ending-btn">↻ Watch again</button>
+        <button class="btn" id="ending-replay-film-btn">↻ Replay film</button>
+        <button class="btn" id="ending-summary-btn">Back to summary</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* ── 1. CONSTANTS & STATE ─────────────────────────── */
     const TOTAL = 12;
@@ -840,6 +974,8 @@
 
     let started = false;
     let paused = false;
+    let endingOpen = false;
+    let endingLineTimer = null;
     let currentScene = 0;
     let isMuted = false;
     let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1227,6 +1363,7 @@
     }
 
     function replayFilm() {
+      if (endingOpen) closeEndingVideo();
       started = true;
       paused = false;
       audio.currentTime = 0;
@@ -1235,7 +1372,7 @@
     }
 
     function togglePause() {
-      if (!started || !masterTL) return;
+      if (!started || !masterTL || endingOpen) return;
       paused = !paused;
       if (paused) {
         masterTL.pause();
@@ -1245,6 +1382,74 @@
         if (!isMuted) audio.play().catch(() => {});
       }
     }
+
+    /* ── Ending Video Sequence ────────────────────────── */
+    const endingOverlay = document.getElementById('ending-video-overlay');
+    const endingOpening = document.getElementById('ending-opening');
+    const endingPlayer = document.getElementById('ending-player');
+    const endingAfter = document.getElementById('ending-after');
+    const endingVideo = document.getElementById('ending-video');
+    const endingLine1 = document.getElementById('ending-line-1');
+    const endingLine2 = document.getElementById('ending-line-2');
+
+    function setEndingStage(stageEl) {
+      [endingOpening, endingPlayer, endingAfter].forEach(el => {
+        el.classList.toggle('active', el === stageEl);
+      });
+    }
+
+    function openEndingVideo() {
+      endingOpen = true;
+      paused = true;
+      if (masterTL) masterTL.pause();
+      audio.pause();
+      if (endingLineTimer) { clearTimeout(endingLineTimer); endingLineTimer = null; }
+      endingLine1.classList.remove('show');
+      endingLine2.classList.remove('show');
+      endingVideo.pause();
+      endingVideo.currentTime = 0;
+      setEndingStage(endingOpening);
+      endingOverlay.classList.add('open');
+      endingOverlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function startEndingVideo() {
+      audio.pause();
+      if (endingLineTimer) { clearTimeout(endingLineTimer); endingLineTimer = null; }
+      endingLine1.classList.remove('show');
+      endingLine2.classList.remove('show');
+      setEndingStage(endingPlayer);
+      endingVideo.currentTime = 0;
+      endingVideo.muted = isMuted;
+      endingVideo.play().catch(() => {});
+    }
+
+    function closeEndingVideo() {
+      endingOpen = false;
+      if (endingLineTimer) { clearTimeout(endingLineTimer); endingLineTimer = null; }
+      endingVideo.pause();
+      endingOverlay.classList.remove('open');
+      endingOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    endingVideo.addEventListener('ended', () => {
+      if (!endingOpen) return;
+      setEndingStage(endingAfter);
+      requestAnimationFrame(() => {
+        endingLine1.classList.add('show');
+      });
+      endingLineTimer = setTimeout(() => {
+        endingLine2.classList.add('show');
+      }, 1100);
+    });
+
+    document.getElementById('open-ending-btn').addEventListener('click', openEndingVideo);
+    document.getElementById('play-ending-video-btn').addEventListener('click', startEndingVideo);
+    document.getElementById('rewatch-ending-btn').addEventListener('click', startEndingVideo);
+    document.getElementById('ending-close-btn').addEventListener('click', closeEndingVideo);
+    document.getElementById('ending-back-btn').addEventListener('click', closeEndingVideo);
+    document.getElementById('ending-summary-btn').addEventListener('click', closeEndingVideo);
+    document.getElementById('ending-replay-film-btn').addEventListener('click', replayFilm);
 
     document.getElementById('begin-btn').addEventListener('click', startFilm);
     document.getElementById('replay-btn').addEventListener('click', replayFilm);
@@ -1256,6 +1461,7 @@
     muteBtn.addEventListener('click', () => {
       isMuted = !isMuted;
       audio.muted = isMuted;
+      endingVideo.muted = isMuted;
       muteBtn.textContent = isMuted ? '🔇 Muted' : '🔊 Audio';
       muteBtn.setAttribute('aria-pressed', String(isMuted));
     });
@@ -1273,10 +1479,14 @@
 
     // Tap stage or Space to pause both animation & music
     document.getElementById('stage').addEventListener('click', e => {
-      if (e.target.closest('button, a')) return;
+      if (endingOpen || e.target.closest('button, a')) return;
       togglePause();
     });
     document.addEventListener('keydown', e => {
+      if (endingOpen) {
+        if (e.key === 'Escape') closeEndingVideo();
+        return;
+      }
       if (!started) return;
       if (e.code === 'Space') { e.preventDefault(); togglePause(); }
       if (e.key === 'ArrowRight') goToScene(currentScene + 1, true);
@@ -1287,20 +1497,21 @@
     let sx = 0, down = false;
     window.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
     window.addEventListener('touchend', e => {
-      if (!started) return;
+      if (!started || endingOpen) return;
       const dx = e.changedTouches[0].clientX - sx;
       if (dx < -45) goToScene(currentScene + 1, true);
       else if (dx > 45) goToScene(currentScene - 1, true);
     }, { passive: true });
 
     window.addEventListener('mousedown', e => {
-      if (!started || e.target.closest('button, a')) return;
+      if (!started || endingOpen || e.target.closest('button, a')) return;
       sx = e.clientX;
       down = true;
     });
     window.addEventListener('mouseup', e => {
       if (!down) return;
       down = false;
+      if (endingOpen) return;
       const dx = e.clientX - sx;
       if (dx < -55) goToScene(currentScene + 1, true);
       else if (dx > 55) goToScene(currentScene - 1, true);
