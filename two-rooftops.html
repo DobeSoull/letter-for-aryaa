@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Two Rooftops — Vibhu × Aarya Call Wrapped</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #fff6e9;
+      --muted: rgba(255, 246, 233, 0.78);
+      --gold: #ffcf7d;
+      --rose: #f28482;
+      --amber: #f59c4d;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0d070a;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* ── LOADER & CURTAIN ─────────────────────────────── */
+    #loader, #curtain {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #loader {
+      z-index: 220;
+      background: radial-gradient(circle at 50% 40%, #2a1410 0%, #0e0605 100%);
+      gap: 16px;
+    }
+    #curtain {
+      z-index: 180;
+      background: radial-gradient(circle at 50% 35%, rgba(62, 26, 20, 0.78), rgba(12, 6, 5, 0.95));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    #loader.hidden, #curtain.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-title { font-family: 'Fraunces', serif; font-size: clamp(2rem, 4.5vw, 3.4rem); }
+    .loader-track { width: min(260px, 65vw); height: 3px; background: rgba(255,246,233,0.16); border-radius: 99px; overflow: hidden; }
+    .loader-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--rose), var(--gold)); transition: width 0.3s ease; }
+    .loader-sub { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+    .curtain-kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    .curtain-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.8rem, 8vw, 6.2rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      text-shadow: 0 20px 60px rgba(0,0,0,0.65);
+    }
+    .curtain-sub {
+      max-width: 560px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: clamp(0.95rem, 1.7vw, 1.1rem);
+      line-height: 1.55;
+    }
+    #begin-btn {
+      margin-top: 28px;
+      padding: 15px 40px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,207,125,0.7);
+      background: linear-gradient(135deg, #ffcf7d 0%, #f59c4d 55%, #e87266 100%);
+      color: #240e09;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 40px rgba(245,156,77,0.38);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    #begin-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 18px 50px rgba(245,156,77,0.52); }
+
+    /* ── FILM STAGE & WORLD ───────────────────────────── */
+    #stage { position: fixed; inset: 0; overflow: hidden; }
+    #sky {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #19122e 0%, #4e2444 52%, #f29b5b 100%);
+      z-index: 0;
+    }
+    #sun-moon {
+      position: absolute;
+      left: 50%;
+      bottom: 24%;
+      width: min(52vw, 560px);
+      height: min(52vw, 560px);
+      transform: translate(-50%, 35%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,235,180,0.92) 0%, rgba(255,160,92,0.44) 35%, transparent 72%);
+      filter: blur(8px);
+      z-index: 1;
+      pointer-events: none;
+    }
+    #world-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      will-change: transform;
+      transform-origin: center bottom;
+    }
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* ── SCENE 1 ROOM & REAL LETTERS ──────────────────── */
+    #room-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      -webkit-perspective: 1400px;
+      background: radial-gradient(ellipse at 50% 48%, rgba(255,198,122,0.28) 0%, rgba(44,21,14,0.88) 62%, #130906 100%);
+      pointer-events: none;
+    }
+    .shutter {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: linear-gradient(180deg, #24120c 0%, #1a0d09 100%);
+      border: 1px solid rgba(255,207,125,0.08);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      box-shadow: inset 0 0 80px rgba(0,0,0,0.65);
+    }
+    .shutter-left { left: 0; transform-origin: left center; }
+    .shutter-right { right: 0; transform-origin: right center; }
+    #lamp-glow {
+      position: absolute;
+      width: min(85vw, 900px);
+      height: min(85vw, 900px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,214,140,0.34) 0%, rgba(235,142,72,0.12) 40%, transparent 72%);
+      filter: blur(18px);
+      pointer-events: none;
+      z-index: 32;
+    }
+    #letters-desk {
+      position: relative;
+      z-index: 34;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(16px, 3vw, 42px);
+      padding: 20px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+    .paper-photo {
+      width: clamp(150px, 26vw, 295px);
+      aspect-ratio: 3 / 4.2;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #efe2ca;
+      box-shadow: 0 28px 65px rgba(0,0,0,0.62), inset 0 0 0 1px rgba(255,245,220,0.4);
+    }
+    .paper-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .paper-photo.left { transform: rotate(-3.5deg); }
+    .paper-photo.right { transform: rotate(2.8deg); }
+    .paper-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; text-align: center; color: #5c3b28; font-size: 0.9rem;
+      background: #f5e6cc;
+    }
+
+    #letter-caption {
+      position: fixed;
+      bottom: clamp(78px, 11vh, 118px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 36;
+      text-align: center;
+      width: min(90vw, 620px);
+      pointer-events: none;
+      opacity: 0;
+    }
+    #letter-caption h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.25rem, 2.8vw, 2rem);
+      font-weight: 500;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.7);
+    }
+    #letter-caption p { margin-top: 6px; font-size: clamp(0.82rem, 1.3vw, 0.95rem); color: var(--muted); }
+
+    /* ── PAPER PLANE (SCENE 1, SWIPE CARRIER, SCENE 11) ─ */
+    #plane-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+    }
+    #plane-3d {
+      width: 175px;
+      height: 112px;
+      opacity: 0;
+      filter: drop-shadow(0 22px 28px rgba(0,0,0,0.5));
+      will-change: transform, opacity;
+    }
+
+    /* ── SCENE PANELS (ALL 12) ────────────────────────── */
+    #scenes-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(68px + var(--safe-top)) clamp(18px, 4vw, 56px) calc(82px + var(--safe-bottom));
+      pointer-events: none;
+    }
+    .scene-panel {
+      position: absolute;
+      width: min(92vw, 880px);
+      max-height: 100%;
+      overflow-y: auto;
+      scrollbar-width: none;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      padding: 10px 6px;
+    }
+    .scene-panel::-webkit-scrollbar { display: none; }
+    .scene-panel.active { pointer-events: auto; }
+
+    .eyebrow {
+      font-size: clamp(0.72rem, 1.2vw, 0.84rem);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    }
+    .display {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.1rem, 6vw, 4.9rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      text-shadow: 0 14px 40px rgba(0,0,0,0.5);
+    }
+    .sub {
+      margin: 12px auto 0;
+      max-width: 650px;
+      font-size: clamp(0.95rem, 1.6vw, 1.14rem);
+      line-height: 1.55;
+      color: var(--muted);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    }
+    .glass-box {
+      margin: 18px auto 0;
+      background: rgba(16, 9, 10, 0.58);
+      border: 1px solid rgba(255, 246, 233, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: clamp(14px, 2.5vw, 22px) clamp(16px, 3vw, 26px);
+      box-shadow: 0 20px 55px rgba(0,0,0,0.42);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .tile {
+      background: rgba(16, 9, 10, 0.54);
+      border: 1px solid rgba(255,246,233,0.18);
+      border-radius: 16px;
+      padding: 14px 12px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .tile strong {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      color: var(--ink);
+    }
+    .tile span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Month bars */
+    .wa-bars { display: flex; flex-direction: column; gap: 7px; text-align: left; }
+    .wa-row { display: grid; grid-template-columns: 42px 1fr 128px; align-items: center; gap: 10px; font-size: 0.84rem; }
+    .wa-track { height: 10px; background: rgba(255,246,233,0.14); border-radius: 99px; overflow: hidden; }
+    .wa-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--rose), var(--gold)); width: 0%; }
+    .wa-row.peak .wa-fill { background: linear-gradient(90deg, #ffdf8e, #ff8f5c); box-shadow: 0 0 14px rgba(255,207,125,0.65); }
+
+    /* Analog Clock (Scene 6) */
+    .clock-wrap {
+      width: 144px;
+      height: 144px;
+      margin: 14px auto 0;
+      border-radius: 50%;
+      border: 3px solid rgba(255,207,125,0.72);
+      background: rgba(18,9,8,0.62);
+      position: relative;
+      box-shadow: 0 0 42px rgba(255,190,100,0.3);
+    }
+    .clock-hand { position: absolute; left: 50%; bottom: 50%; transform-origin: bottom center; border-radius: 4px; }
+    #hand-hour { width: 5px; height: 40px; margin-left: -2.5px; background: var(--gold); }
+    #hand-min { width: 3px; height: 54px; margin-left: -1.5px; background: var(--ink); }
+    .clock-dot { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--gold); }
+    #tuesday-reveal {
+      margin-top: 12px;
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.35rem, 2.8vw, 2.1rem);
+      color: var(--gold);
+    }
+
+    /* Top 5 list (Scene 7) */
+    .top5 { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .t5-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255,246,233,0.07);
+      border: 1px solid rgba(255,246,233,0.12);
+      font-size: 0.88rem;
+    }
+    .t5-row strong { font-family: 'Fraunces', serif; color: var(--gold); font-size: 1rem; }
+
+    /* Missed paper signals (Scene 9) */
+    .fallen-signals {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 12px 0 6px;
+      font-size: 1.5rem;
+    }
+    .paper-sig { display: inline-block; opacity: 0.85; }
+
+    /* Digital Letter (Scene 11) */
+    .reply-letter {
+      max-width: 640px;
+      margin: 14px auto 0;
+      text-align: left;
+      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+      line-height: 1.72;
+      white-space: pre-wrap;
+      min-height: 110px;
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--gold);
+      vertical-align: -2px;
+      animation: blink 0.9s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+    .btn {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,246,233,0.28);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--ink);
+      background: rgba(255,246,233,0.12);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); background: rgba(255,246,233,0.22); }
+    .btn-gold { background: linear-gradient(135deg, #ffcf7d, #f59c4d); color: #240e09; border-color: var(--gold); }
+
+    /* ── HUD & BOTTOM NAV ─────────────────────────────── */
+    #hud {
+      position: fixed;
+      top: calc(14px + var(--safe-top));
+      left: 18px;
+      right: 18px;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .hud-group { display: flex; gap: 8px; pointer-events: auto; }
+    .hud-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,246,233,0.22);
+      background: rgba(18,9,8,0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .hud-pill:hover { border-color: rgba(255,207,125,0.6); }
+
+    #bottom-hud {
+      position: fixed;
+      left: 18px;
+      right: 18px;
+      bottom: calc(12px + var(--safe-bottom));
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .nav-btn {
+      pointer-events: auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,246,233,0.26);
+      background: rgba(18,9,8,0.62);
+      color: var(--ink);
+      font-size: 1.25rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-btn:disabled { opacity: 0.3; cursor: default; }
+    .scene-tag {
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(18,9,8,0.48);
+      border: 1px solid rgba(255,246,233,0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .scrubber-wrap {
+      flex: 1;
+      max-width: 440px;
+      height: 3px;
+      background: rgba(255,246,233,0.18);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    #scrubber-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+    }
+
+    @media (max-width: 720px) {
+      #letters-desk { flex-direction: column; gap: 14px; }
+      .paper-photo { width: clamp(140px, 42vw, 210px); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .wa-row { grid-template-columns: 36px 1fr 98px; font-size: 0.76rem; }
+      .scene-tag { font-size: 0.68rem; padding: 5px 9px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-title">Two Rooftops</div>
+    <div class="loader-track"><div class="loader-fill" id="loader-fill"></div></div>
+    <div class="loader-sub">Loading 2026 Call Wrapped…</div>
+  </div>
+
+  <!-- Tap to Begin Curtain -->
+  <div id="curtain">
+    <div class="curtain-kicker">2026 Call Wrapped · Vibhu × Aarya</div>
+    <h1 class="curtain-title">Two<br/>Rooftops</h1>
+    <p class="curtain-sub">12 cinematic scenes across one skyline. Tap or Space pauses both animation and music. Swipe left to send the paper plane to the next scene.</p>
+    <button id="begin-btn">Tap to begin</button>
+  </div>
+
+  <!-- Top HUD -->
+  <header id="hud">
+    <div class="hud-group">
+      <a class="hud-pill" href="index.html">← Portal</a>
+      <button class="hud-pill" id="replay-btn">↻ Replay</button>
+    </div>
+    <div class="hud-group">
+      <button class="hud-pill" id="motion-btn" aria-pressed="false">Motion: Full</button>
+      <button class="hud-pill" id="mute-btn" aria-pressed="false">🔊 Audio</button>
+    </div>
+  </header>
+
+  <!-- World Stage -->
+  <main id="stage">
+    <div id="sky"></div>
+    <div id="sun-moon"></div>
+
+    <svg id="world-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="farCityGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5d2d44" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#2a1524" />
+        </linearGradient>
+        <linearGradient id="midCityGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3b1d2e" />
+          <stop offset="100%" stop-color="#190c15" />
+        </linearGradient>
+        <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2c1518" />
+          <stop offset="100%" stop-color="#100709" />
+        </linearGradient>
+        <filter id="glowLine" x="-20%" y="-200%" width="140%" height="500%">
+          <feGaussianBlur stdDeviation="3.5" result="blur" />
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Clouds -->
+      <g id="clouds-layer" opacity="0.52">
+        <path d="M90 210 Q150 175 220 198 Q275 162 340 195 Q395 190 420 218 L70 218 Z" fill="#ffb885" />
+        <path d="M1080 175 Q1145 142 1225 168 Q1285 130 1358 164 Q1420 158 1455 186 L1045 186 Z" fill="#ffa87a" />
+        <path d="M560 270 Q630 232 715 260 Q785 220 865 256 Q925 250 960 278 L525 278 Z" fill="#ffcf9e" opacity="0.65" />
+      </g>
+
+      <!-- Far City -->
+      <g id="city-far">
+        <path d="M0 900 L0 640 L85 640 L85 570 L170 570 L170 615 L245 615 L245 520 L310 520 L310 595 L390 595 L390 545 L465 545 L465 620 L545 620 L545 485 L610 485 L610 555 L700 555 L700 605 L780 605 L780 510 L865 510 L865 590 L945 590 L945 535 L1030 535 L1030 615 L1120 615 L1120 495 L1200 495 L1200 570 L1295 570 L1295 535 L1385 535 L1385 610 L1470 610 L1470 560 L1600 560 L1600 900 Z" fill="url(#farCityGrad)" />
+      </g>
+
+      <!-- Mid City + Flickering Windows -->
+      <g id="city-mid">
+        <path d="M0 900 L0 690 L110 690 L110 615 L205 615 L205 660 L290 660 L290 590 L380 590 L380 680 L470 680 L470 630 L565 630 L565 705 L660 705 L660 610 L740 610 L740 665 L845 665 L845 585 L925 585 L925 655 L1025 655 L1025 605 L1115 605 L1115 690 L1215 690 L1215 620 L1315 620 L1315 680 L1430 680 L1430 615 L1600 615 L1600 900 Z" fill="url(#midCityGrad)" />
+        <g id="city-windows"></g>
+      </g>
+
+      <!-- Phone Wire -->
+      <path d="M 275 495 Q 800 615 1325 470" fill="none" stroke="rgba(255,224,178,0.36)" stroke-width="2.2" />
+      <path id="pulse-lr" d="M 275 495 Q 800 615 1325 470" fill="none" stroke="#f28482" stroke-width="3.6" stroke-dasharray="140 1300" stroke-dashoffset="140" filter="url(#glowLine)" opacity="0" />
+      <path id="pulse-rl" d="M 1325 470 Q 800 615 275 495" fill="none" stroke="#ffcf7d" stroke-width="3.6" stroke-dasharray="140 1300" stroke-dashoffset="140" filter="url(#glowLine)" opacity="0" />
+      <path id="pulse-half" d="M 1325 470 Q 1060 545 800 552" fill="none" stroke="#ffcf7d" stroke-width="3.2" stroke-dasharray="90 700" stroke-dashoffset="90" filter="url(#glowLine)" opacity="0" />
+
+      <!-- Left Rooftop: AARYA -->
+      <g id="rooftop-left">
+        <rect x="-20" y="540" width="320" height="380" fill="url(#roofGrad)" />
+        <rect x="-20" y="528" width="326" height="16" fill="#3a1c1d" />
+        <line x1="275" y1="530" x2="275" y2="478" stroke="#221012" stroke-width="6" />
+        <line x1="262" y1="495" x2="288" y2="495" stroke="#221012" stroke-width="4" />
+        <rect x="64" y="610" width="66" height="90" rx="3" fill="#ffcb77" opacity="0.9" />
+        <line x1="97" y1="610" x2="97" y2="700" stroke="#2c1518" stroke-width="4" />
+        <line x1="64" y1="655" x2="130" y2="655" stroke="#2c1518" stroke-width="4" />
+        <line x1="16" y1="528" x2="16" y2="496" stroke="#3a1c1d" stroke-width="4" />
+        <line x1="16" y1="496" x2="260" y2="496" stroke="#3a1c1d" stroke-width="3" />
+        <text x="145" y="758" text-anchor="middle" fill="rgba(255,220,175,0.78)" font-family="Plus Jakarta Sans" font-weight="700" font-size="16" letter-spacing="4">AARYA</text>
+      </g>
+
+      <!-- Right Rooftop: VIBHU -->
+      <g id="rooftop-right">
+        <rect x="1300" y="515" width="320" height="405" fill="url(#roofGrad)" />
+        <rect x="1294" y="503" width="326" height="16" fill="#3a1c1d" />
+        <line x1="1325" y1="505" x2="1325" y2="452" stroke="#221012" stroke-width="6" />
+        <line x1="1312" y1="470" x2="1338" y2="470" stroke="#221012" stroke-width="4" />
+        <rect x="1455" y="452" width="68" height="44" rx="4" fill="#231115" />
+        <line x1="1465" y1="496" x2="1465" y2="515" stroke="#231115" stroke-width="4" />
+        <line x1="1512" y1="496" x2="1512" y2="515" stroke="#231115" stroke-width="4" />
+        <rect x="1410" y="592" width="64" height="86" rx="3" fill="#ffbe6b" opacity="0.82" />
+        <line x1="1442" y1="592" x2="1442" y2="678" stroke="#2c1518" stroke-width="4" />
+        <line x1="1410" y1="635" x2="1474" y2="635" stroke="#2c1518" stroke-width="4" />
+        <text x="1450" y="745" text-anchor="middle" fill="rgba(255,220,175,0.78)" font-family="Plus Jakarta Sans" font-weight="700" font-size="16" letter-spacing="4">VIBHU</text>
+      </g>
+    </svg>
+
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Scene 1 Foreground Room -->
+    <div id="room-layer">
+      <div class="shutter shutter-left" id="shutter-left"></div>
+      <div class="shutter shutter-right" id="shutter-right"></div>
+      <div id="lamp-glow"></div>
+      <div id="letters-desk">
+        <div class="paper-photo left" id="letter1-card"><img src="assets/letter1.jpg" alt="Handwritten letter 1" id="img-letter1" /></div>
+        <div class="paper-photo right" id="letter2-card"><img src="assets/letter2.jpg" alt="Handwritten letter 2" id="img-letter2" /></div>
+      </div>
+    </div>
+    <div id="letter-caption">
+      <h2>It started with paper, ink, and warm light.</h2>
+      <p>Watch it fold into a plane and cross the city.</p>
+    </div>
+
+    <!-- 3D Paper Plane -->
+    <div id="plane-wrap">
+      <div id="plane-3d">
+        <svg viewBox="0 0 200 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wingTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff8ea" />
+              <stop offset="100%" stop-color="#efd7b4" />
+            </linearGradient>
+            <linearGradient id="wingBottom" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e8c89b" />
+              <stop offset="100%" stop-color="#c99e6e" />
+            </linearGradient>
+          </defs>
+          <polygon points="10,48 192,16 74,72" fill="url(#wingTop)" />
+          <polygon points="74,72 192,16 92,98" fill="url(#wingBottom)" />
+          <polygon points="10,48 74,72 58,92" fill="#d9b282" />
+          <polyline points="10,48 192,16 92,98" fill="none" stroke="#fff9ee" stroke-width="1.2" opacity="0.75" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- ALL 12 SCENE PANELS -->
+    <div id="scenes-layer">
+
+      <!-- Scene 1 -->
+      <section class="scene-panel" data-scene="0">
+        <div class="eyebrow">Scene 01 · The Paper Plane</div>
+        <h2 class="display">Two Rooftops</h2>
+        <p class="sub">Between Aarya’s rooftop and Vibhu’s rooftop. 492 calls · 42h 31m 40s in 2026.</p>
+      </section>
+
+      <!-- Scene 2 -->
+      <section class="scene-panel" data-scene="1">
+        <div class="eyebrow">Scene 02 · The Very First Call</div>
+        <h2 class="display">Sep 27, 2025 · 9:31 PM</h2>
+        <p class="sub">Our first call crossed the wire from Aarya’s rooftop — the start of every story that followed.</p>
+        <div class="grid-2" style="max-width:640px;margin:16px auto 0;">
+          <div class="tile"><strong>492 calls · 2026</strong><span>281 normal phone + 211 WhatsApp</span></div>
+          <div class="tile"><strong>Dec 25, 2026</strong><span>Last 2026 call · 6:35 PM (WA, Vibhu, 58s)</span></div>
+        </div>
+      </section>
+
+      <!-- Scene 3 -->
+      <section class="scene-panel" data-scene="2">
+        <div class="eyebrow">Scene 03 · The Quiet Gap</div>
+        <h2 class="display">57 quiet days</h2>
+        <p class="sub">Jun 27 to Aug 24, 2026. The city lights dimmed for a little while before lighting right back up.</p>
+        <div class="glass-box" style="max-width:460px;font-size:0.9rem;color:var(--muted);">
+          Counting from the 2025 WhatsApp logs, the all-time gap was <strong style="color:var(--gold);">118 days</strong> (Oct 21, 2025 – Feb 17, 2026).
+        </div>
+      </section>
+
+      <!-- Scene 4 -->
+      <section class="scene-panel" data-scene="3">
+        <div class="eyebrow">Scene 04 · Month by Month · Combined Logs</div>
+        <h2 class="display">Peak: September</h2>
+        <div class="glass-box">
+          <div class="wa-bars" id="wa-bars">
+            <div class="wa-row"><span>Feb</span><div class="wa-track"><div class="wa-fill" data-w="2%"></div></div><span>4 · 8m 34s</span></div>
+            <div class="wa-row"><span>Mar</span><div class="wa-track"><div class="wa-fill" data-w="6%"></div></div><span>5 · 44m 14s</span></div>
+            <div class="wa-row"><span>Apr</span><div class="wa-track"><div class="wa-fill" data-w="2%"></div></div><span>3 · 9m 47s</span></div>
+            <div class="wa-row"><span>May</span><div class="wa-track"><div class="wa-fill" data-w="1.5%"></div></div><span>4 · 6m 11s</span></div>
+            <div class="wa-row"><span>Jun</span><div class="wa-track"><div class="wa-fill" data-w="1%"></div></div><span>2 · 3m 32s</span></div>
+            <div class="wa-row"><span>Aug</span><div class="wa-track"><div class="wa-fill" data-w="27%"></div></div><span>20 · 3h 32m</span></div>
+            <div class="wa-row peak"><span>Sep</span><div class="wa-track"><div class="wa-fill" data-w="100%"></div></div><span>60 · 13h 0m</span></div>
+            <div class="wa-row"><span>Oct*</span><div class="wa-track"><div class="wa-fill" data-w="81%"></div></div><span>125 · 10h 32m</span></div>
+            <div class="wa-row"><span>Nov*</span><div class="wa-track"><div class="wa-fill" data-w="48%"></div></div><span>142 · 6h 11m</span></div>
+            <div class="wa-row"><span>Dec*</span><div class="wa-track"><div class="wa-fill" data-w="62%"></div></div><span>127 · 8h 2m</span></div>
+          </div>
+          <p style="font-size:0.76rem;color:var(--muted);margin-top:10px;">*Oct–Dec combine WhatsApp + normal phone logs (phone logs begin Oct 25, 2026). Most calls: Nov (142). Most talk time: Sep (13h 0m 8s).</p>
+        </div>
+      </section>
+
+      <!-- Scene 5 -->
+      <section class="scene-panel" data-scene="4">
+        <div class="eyebrow">Scene 05 · Two Sides</div>
+        <h2 class="display">Who Called Whom</h2>
+        <div class="grid-3">
+          <div class="tile"><strong>317 vs 175</strong><span>Combined 2026 (Vibhu · Aarya)</span></div>
+          <div class="tile"><strong>196 vs 15</strong><span>WhatsApp 2026 (Vibhu led)</span></div>
+          <div class="tile"><strong>160 vs 121</strong><span>Normal Phone (Aarya led)</span></div>
+        </div>
+        <p class="sub">Pulses crossing from both rooftops — WhatsApp and normal phone shown separately.</p>
+      </section>
+
+      <!-- Scene 6 -->
+      <section class="scene-panel" data-scene="5">
+        <div class="eyebrow">Scene 06 · Golden Hour</div>
+        <h2 class="display">6:00 PM</h2>
+        <div class="clock-wrap">
+          <div class="clock-hand" id="hand-hour"></div>
+          <div class="clock-hand" id="hand-min"></div>
+          <div class="clock-dot"></div>
+        </div>
+        <div id="tuesday-reveal">Tuesday</div>
+        <p class="sub">101 calls in the 6 PM hour · 100 calls on Tuesdays. Golden hour belonged to you two.</p>
+      </section>
+
+      <!-- Scene 7 -->
+      <section class="scene-panel" data-scene="6">
+        <div class="eyebrow">Scene 07 · The Marathon</div>
+        <h2 class="display">1h 22m 52s</h2>
+        <div class="glass-box top5" id="top5-list">
+          <div class="t5-row"><span>1 · Nov 7 · 9:33 PM (WA · Aarya)</span><strong>1h 22m 52s</strong></div>
+          <div class="t5-row"><span>2 · Oct 1 · 8:40 PM (WA · Vibhu)</span><strong>1h 2m 9s</strong></div>
+          <div class="t5-row"><span>3 · Aug 31 · 3:34 PM (WA · Vibhu)</span><strong>59m 50s</strong></div>
+          <div class="t5-row"><span>4 · Sep 12 · 4:42 PM (WA · Vibhu)</span><strong>58m 36s</strong></div>
+          <div class="t5-row"><span>5 · Sep 21 · 9:11 PM (WA Video · Vibhu)</span><strong>56m 37s</strong></div>
+        </div>
+        <p class="sub" style="font-size:0.86rem;">21 calls of 30+ min · 2 calls of 1+ hr · Longest phone call: Dec 18, 52m 7s.</p>
+      </section>
+
+      <!-- Scene 8 -->
+      <section class="scene-panel" data-scene="7">
+        <div class="eyebrow">Scene 08 · After Midnight</div>
+        <h2 class="display">3 Lit Windows</h2>
+        <div class="glass-box" style="max-width:560px;text-align:left;line-height:1.9;font-size:0.96rem;">
+          <div>🪟 <strong>Oct 14 · 12:01 AM</strong> — WhatsApp, Vibhu (1m 16s)</div>
+          <div>🪟 <strong>Nov 11 · 1:34 AM</strong> — Phone, Aarya (missed)</div>
+          <div>🪟 <strong>Nov 11 · 1:36 AM</strong> — Phone, Aarya (missed)</div>
+        </div>
+        <p class="sub">Between 12 AM and 5 AM. Earliest 12:01 AM · Latest 1:36 AM.</p>
+      </section>
+
+      <!-- Scene 9 -->
+      <section class="scene-panel" data-scene="8">
+        <div class="eyebrow">Scene 09 · Missed Calls</div>
+        <h2 class="display">Signals Falling Short</h2>
+        <div class="fallen-signals" aria-hidden="true">
+          <span class="paper-sig">✉️</span>
+          <span class="paper-sig">📄</span>
+          <span class="paper-sig">✉️</span>
+        </div>
+        <div class="grid-2" style="max-width:600px;margin:10px auto 0;">
+          <div class="tile"><strong>112</strong><span>Unanswered placed by Vibhu</span></div>
+          <div class="tile"><strong>66</strong><span>Missed / DND / rejected by Aarya</span></div>
+        </div>
+        <p class="sub">Most tries in a row: <strong>6</strong> (Nov 27–28, Aarya, Phone) · <strong>4</strong> on WhatsApp (Oct 6, Vibhu). Busy hands, good intentions, always a callback.</p>
+      </section>
+
+      <!-- Scene 10 -->
+      <section class="scene-panel" data-scene="9">
+        <div class="eyebrow">Scene 10 · Records &amp; Streaks</div>
+        <h2 class="display">15-Day Streak</h2>
+        <div class="grid-3">
+          <div class="tile"><strong>15 days</strong><span>Nov 10 – Nov 24, 2026</span></div>
+          <div class="tile"><strong>17 calls</strong><span>Most in a day · Dec 18 (14 phone + 3 WA)</span></div>
+          <div class="tile"><strong>3h 6m 5s</strong><span>Longest day · Sep 2 (7 WA calls)</span></div>
+        </div>
+        <p class="sub">Fireworks for every window that stayed bright across both rooftops.</p>
+      </section>
+
+      <!-- Scene 11 -->
+      <section class="scene-panel" data-scene="10">
+        <div class="eyebrow">Scene 11 · The Letter</div>
+        <h2 class="display">On Vibhu’s Rooftop</h2>
+        <div class="glass-box reply-letter"><span id="typed-reply"></span><span class="cursor-blink"></span></div>
+        <p class="sub" style="font-size:0.82rem;">— Vibhu</p>
+      </section>
+
+      <!-- Scene 12 -->
+      <section class="scene-panel" data-scene="11">
+        <div class="eyebrow">Scene 12 · Finale</div>
+        <h2 class="display">Vibhu × Aarya</h2>
+        <div class="glass-box">
+          <div class="grid-3" style="margin-top:0;">
+            <div class="tile"><strong>492</strong><span>total 2026 calls</span></div>
+            <div class="tile"><strong>42h 31m</strong><span>total talk time</span></div>
+            <div class="tile"><strong>1h 22m 52s</strong><span>longest call</span></div>
+            <div class="tile"><strong>Sep · 13h</strong><span>peak WA month</span></div>
+            <div class="tile"><strong>6 PM · Tue</strong><span>prime time</span></div>
+            <div class="tile"><strong>15 days</strong><span>best streak</span></div>
+          </div>
+          <div class="cta-row">
+            <button class="btn btn-gold" id="replay-all-btn">↻ Replay</button>
+            <a class="btn" href="Vibhu%20and%20aarya%20Wrapped.html">Vibhu &amp; Aarya Wrapped</a>
+            <a class="btn" href="index.html">Back to Portal</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom HUD -->
+  <footer id="bottom-hud">
+    <button class="nav-btn" id="prev-btn" aria-label="Previous scene">‹</button>
+    <div class="scene-tag" id="scene-tag">Scene 1 / 12</div>
+    <div class="scrubber-wrap"><div id="scrubber-fill"></div></div>
+    <button class="nav-btn" id="next-btn" aria-label="Next scene">›</button>
+  </footer>
+
+  <audio id="bg-audio" src="assets/song.mp3" loop preload="auto"></audio>
+
+  <script>
+    /* ── 1. CONSTANTS & STATE ─────────────────────────── */
+    const TOTAL = 12;
+    const panels = Array.from(document.querySelectorAll('.scene-panel'));
+    const sceneTag = document.getElementById('scene-tag');
+    const scrubberFill = document.getElementById('scrubber-fill');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const audio = document.getElementById('bg-audio');
+    audio.volume = 0.52;
+
+    let started = false;
+    let paused = false;
+    let currentScene = 0;
+    let isMuted = false;
+    let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let typingTimer = null;
+    let replyContent = 'every unanswered call that we missed could have carried another story - not ai btw written by me heheh';
+    let masterTL = null;
+    const sceneLabels = Array.from({ length: TOTAL }, (_, i) => `scene${i + 1}`);
+
+    fetch('assets/reply.txt')
+      .then(r => r.ok ? r.text() : replyContent)
+      .then(txt => { if (txt && txt.trim()) replyContent = txt.trim(); })
+      .catch(() => {});
+
+    // Placeholders for missing letter images
+    function attachPlaceholder(id, label) {
+      const img = document.getElementById(id);
+      if (!img) return;
+      img.addEventListener('error', () => {
+        img.parentElement.innerHTML = `<div class="paper-placeholder">${label}<br/>not found</div>`;
+      });
+    }
+    attachPlaceholder('img-letter1', 'assets/letter1.jpg');
+    attachPlaceholder('img-letter2', 'assets/letter2.jpg');
+
+    // Generate flickering city windows
+    const winGroup = document.getElementById('city-windows');
+    const wins = [];
+    for (let i = 0; i < 68; i++) {
+      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      r.setAttribute('x', 135 + Math.random() * 1165);
+      r.setAttribute('y', 630 + Math.random() * 220);
+      r.setAttribute('width', 6 + Math.random() * 6);
+      r.setAttribute('height', 8 + Math.random() * 8);
+      r.setAttribute('rx', '1');
+      r.setAttribute('fill', Math.random() > 0.35 ? '#ffd489' : '#ffab73');
+      r.setAttribute('opacity', (0.25 + Math.random() * 0.65).toFixed(2));
+      winGroup.appendChild(r);
+      wins.push(r);
+    }
+
+    /* ── 2. CANVAS FX (DUST MOTES + FIREWORKS) ────────── */
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let cw = 0, ch = 0;
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      canvas.width = cw * dpr;
+      canvas.height = ch * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const motes = Array.from({ length: 42 }, () => ({
+      x: Math.random() * cw,
+      y: Math.random() * ch,
+      r: 0.9 + Math.random() * 2.1,
+      vx: 0.08 + Math.random() * 0.22,
+      vy: -0.05 - Math.random() * 0.16,
+      a: 0.12 + Math.random() * 0.45
+    }));
+    const sparks = [];
+    function burstFirework() {
+      const fx = cw * (0.2 + Math.random() * 0.6);
+      const fy = ch * (0.16 + Math.random() * 0.32);
+      const cols = ['#ffcf7d', '#f28482', '#fff6e9', '#ffb36b'];
+      const col = cols[Math.floor(Math.random() * cols.length)];
+      for (let i = 0; i < 28; i++) {
+        const ang = (Math.PI * 2 * i) / 28;
+        const spd = 1.4 + Math.random() * 2.8;
+        sparks.push({ x: fx, y: fy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, col });
+      }
+    }
+    function renderFX() {
+      ctx.clearRect(0, 0, cw, ch);
+      if (!reducedMotion) {
+        for (const m of motes) {
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.x > cw + 10) m.x = -10;
+          if (m.y < -10) m.y = ch + 10;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 224, 175, ${m.a})`;
+          ctx.fill();
+        }
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy; s.vy += 0.04; s.life -= 0.018;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = s.life;
+          ctx.beginPath(); ctx.arc(s.x, s.y, 2.3, 0, Math.PI * 2);
+          ctx.fillStyle = s.col; ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(renderFX);
+    }
+    requestAnimationFrame(renderFX);
+    setInterval(() => {
+      if (started && !paused && currentScene === 9 && !reducedMotion) burstFirework();
+    }, 1150);
+
+    /* ── 3. LOADING SCREEN ────────────────────────────── */
+    const loader = document.getElementById('loader');
+    const loaderFill = document.getElementById('loader-fill');
+    loaderFill.style.width = '40%';
+    const imgs = [document.getElementById('img-letter1'), document.getElementById('img-letter2')].filter(Boolean);
+    Promise.all([
+      document.fonts ? document.fonts.ready : Promise.resolve(),
+      ...imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => { img.onload = res; img.onerror = res; }))
+    ]).then(() => {
+      loaderFill.style.width = '100%';
+      setTimeout(() => loader.classList.add('hidden'), 320);
+    });
+
+    /* ── 4. HELPERS ───────────────────────────────────── */
+    function updateHUD(idx) {
+      currentScene = idx;
+      sceneTag.textContent = `Scene ${idx + 1} / ${TOTAL}`;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === TOTAL - 1;
+      panels.forEach((p, k) => p.classList.toggle('active', k === idx));
+    }
+
+    function clearAllPanelsExcept(idx) {
+      clearInterval(typingTimer);
+      panels.forEach((p, k) => {
+        if (k !== idx) gsap.set(p, { autoAlpha: 0, x: 0, y: 0, scale: 1 });
+      });
+    }
+
+    function startTypingReply() {
+      clearInterval(typingTimer);
+      const out = document.getElementById('typed-reply');
+      if (!out) return;
+      out.textContent = '';
+      let k = 0;
+      typingTimer = setInterval(() => {
+        if (paused) return;
+        out.textContent = replyContent.slice(0, ++k);
+        if (k >= replyContent.length) clearInterval(typingTimer);
+      }, 26);
+    }
+
+    function flyPlaneTransition(direction, onMid) {
+      const plane = document.getElementById('plane-3d');
+      gsap.killTweensOf(plane);
+      if (reducedMotion) { onMid(); return; }
+      const startX = direction > 0 ? cw * 0.54 : -cw * 0.54;
+      const endX = direction > 0 ? -cw * 0.62 : cw * 0.62;
+      const rot = direction > 0 ? 185 : -8;
+      gsap.fromTo(
+        plane,
+        { opacity: 0, x: startX, y: ch * 0.14, scale: 0.62, rotation: rot },
+        {
+          opacity: 1, x: 0, y: -ch * 0.04, scale: 1.05, rotation: rot + (direction > 0 ? -12 : 12),
+          duration: 0.36, ease: 'power2.out',
+          onComplete: () => {
+            onMid();
+            gsap.to(plane, { x: endX, y: -ch * 0.2, scale: 0.4, opacity: 0, duration: 0.46, ease: 'power2.in' });
+          }
+        }
+      );
+    }
+
+    /* ── 5. SCENE BUILDER FUNCTIONS (1..12) ───────────── */
+    function buildScene1(tl) {
+      tl.addLabel('scene1')
+        .call(() => { updateHUD(0); clearAllPanelsExcept(0); })
+        .set('#room-layer', { autoAlpha: 1, backgroundColor: 'rgba(19,9,6,0.92)' })
+        .set('#shutter-left', { rotateY: 0, xPercent: 0 })
+        .set('#shutter-right', { rotateY: 0, xPercent: 0 })
+        .set('#lamp-glow', { scale: 1, opacity: 0.9 })
+        .set('#letters-desk', { scale: 1, opacity: 1 })
+        .set('#letter1-card', { rotation: -3.5, x: 0, y: 0, rotateX: 0, rotateY: 0, scale: 1, opacity: 1 })
+        .set('#letter2-card', { rotation: 2.8, x: 0, y: 0, rotateX: 0, rotateY: 0, scale: 1, opacity: 1 })
+        .set('#letter-caption', { opacity: 0, y: 18 })
+        .set('#plane-3d', { opacity: 0, scale: 0.45, x: 0, y: 0, rotation: -8 })
+        .set('#world-svg', { scale: 1.08, x: 0, y: 0 })
+        .set('#sky', { background: 'linear-gradient(180deg, #19122e 0%, #4e2444 52%, #f29b5b 100%)' })
+        .to('#letter-caption', { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' })
+        .to('#letters-desk', { scale: 1.045, duration: 2.1, ease: 'sine.inOut' }, '<')
+        .to('#letter-caption', { opacity: 0, y: -12, duration: 0.45, ease: 'power2.in' })
+        .to('#letter1-card', { x: 90, rotateY: 72, rotateX: 28, scale: 0.42, opacity: 0, duration: 1.0, ease: 'power3.inOut' })
+        .to('#letter2-card', { x: -90, rotateY: -72, rotateX: 28, scale: 0.42, opacity: 0, duration: 1.0, ease: 'power3.inOut' }, '<')
+        .to('#plane-3d', { opacity: 1, scale: 1, rotation: -6, duration: 0.65, ease: 'back.out(1.4)' }, '-=0.5')
+        .to('#shutter-left', { xPercent: -102, rotateY: -22, duration: 1.35, ease: 'power3.inOut' })
+        .to('#shutter-right', { xPercent: 102, rotateY: 22, duration: 1.35, ease: 'power3.inOut' }, '<')
+        .to('#room-layer', { backgroundColor: 'rgba(19,9,6,0)', duration: 0.9 }, '<')
+        .to('#lamp-glow', { opacity: 0, scale: 1.4, duration: 0.9 }, '<')
+        .set('#room-layer', { autoAlpha: 0 })
+        .to('#plane-3d', { x: () => cw * 0.42, y: () => -ch * 0.14, rotation: 12, scale: 0.24, opacity: 0, duration: 2.0, ease: 'power2.inOut' }, '-=1.0')
+        .to('#world-svg', { scale: 1, duration: 2.0, ease: 'power3.out' }, '<')
+        .fromTo(panels[0], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out' }, '-=1.2')
+        .to({}, { duration: 2.8 })
+        .to(panels[0], { autoAlpha: 0, y: -18, duration: 0.5, ease: 'power2.in' });
+    }
+
+    function buildScene2(tl) {
+      tl.addLabel('scene2')
+        .call(() => { updateHUD(1); clearAllPanelsExcept(1); })
+        .set('#room-layer', { autoAlpha: 0 })
+        .to('#sky', { background: 'linear-gradient(180deg, #23173a 0%, #96414b 54%, #ffd085 100%)', duration: 1.2 }, '<')
+        .to('#world-svg', { scale: 1.04, x: 0, duration: 1.2, ease: 'power2.out' }, '<')
+        .fromTo('#pulse-half', { opacity: 0.95, strokeDashoffset: 90 }, { strokeDashoffset: -520, opacity: 0, duration: 2.2, ease: 'power1.out' }, '<0.2')
+        .fromTo(panels[1], { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.75, ease: 'power3.out' }, '<0.1')
+        .to({}, { duration: 4.5 })
+        .to(panels[1], { autoAlpha: 0, x: -32, duration: 0.45, ease: 'power2.in' });
+    }
+
+    function buildScene3(tl) {
+      tl.addLabel('scene3')
+        .call(() => {
+          updateHUD(2);
+          clearAllPanelsExcept(2);
+          wins.forEach(w => w.setAttribute('opacity', '0.08'));
+        })
+        .to('#sky', { background: 'linear-gradient(180deg, #15192b 0%, #2c324a 54%, #5a566b 100%)', duration: 1.2 }, '<')
+        .to('#world-svg', { scale: 1.01, x: 0, duration: 1.2 }, '<')
+        .fromTo(panels[2], { autoAlpha: 0, scale: 0.95 }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, '<0.15')
+        .to({}, { duration: 4.3 })
+        .to(panels[2], { autoAlpha: 0, scale: 1.04, duration: 0.45, ease: 'power2.in' });
+    }
+
+    function buildScene4(tl) {
+      tl.addLabel('scene4')
+        .call(() => {
+          updateHUD(3);
+          clearAllPanelsExcept(3);
+          wins.forEach(w => w.setAttribute('opacity', (0.35 + Math.random() * 0.65).toFixed(2)));
+        })
+        .to('#sky', { background: 'linear-gradient(180deg, #1b142d 0%, #6e2d4f 54%, #e5874c 100%)', duration: 1.1 }, '<')
+        .to('#world-svg', { scale: 1.03, x: 0, duration: 1.1 }, '<')
+        .fromTo(panels[3], { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '<0.1')
+        .fromTo('#wa-bars .wa-fill', { width: '0%' }, { width: (_, el) => el.dataset.w, duration: 1.0, stagger: 0.05, ease: 'power3.out' }, '<0.15')
+        .to({}, { duration: 5.2 })
+        .to(panels[3], { autoAlpha: 0, y: -20, duration: 0.45, ease: 'power2.in' });
+    }
+
+    function buildScene5(tl) {
+      tl.addLabel('scene5')
+        .call(() => { updateHUD(4); clearAllPanelsExcept(4); })
+        .to('#sky', { background: 'linear-gradient(180deg, #241226 0%, #6d2a4d 54%, #d46b68 100%)', duration: 1.1 }, '<')
+        .to('#world-svg', { scale: 1.0, x: 0, duration: 1.0 }, '<')
+        .fromTo('#pulse-lr', { opacity: 1, strokeDashoffset: 140 }, { strokeDashoffset: -1200, duration: 2.1, ease: 'power1.inOut' }, '<0.1')
+        .fromTo('#pulse-rl', { opacity: 1, strokeDashoffset: 140 }, { strokeDashoffset: -1200, duration: 1.9, ease: 'power1.inOut' }, '<0.4')
+        .fromTo(panels[4], { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '<')
+        .to({}, { duration: 4.5 })
+        .to(panels[4], { autoAlpha: 0, x: -30, duration: 0.45, ease: 'power2.in' });
+    }
+
+    function buildScene6(tl) {
+      tl.addLabel('scene6')
+        .call(() => { updateHUD(5); clearAllPanelsExcept(5); })
+        .set('#tuesday-reveal', { autoAlpha: 0, y: 12 })
+        .to('#sky', { background: 'linear-gradient(180deg, #2f140d 0%, #9c4120 54%, #ffbe6b 100%)', duration: 1.2 }, '<')
+        .to('#world-svg', { scale: 1.06, x: 0, duration: 1.3 }, '<')
+        .fromTo(panels[5], { autoAlpha: 0, scale: 0.96 }, { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'power3.out' }, '<0.1')
+        .fromTo('#hand-hour', { rotation: 0 }, { rotation: 180, duration: 1.5, ease: 'power3.out' }, '<0.2')
+        .fromTo('#hand-min', { rotation: -240 }, { rotation: 0, duration: 1.5, ease: 'power3.out' }, '<')
+        .to('#tuesday-reveal', { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.2')
+        .to({}, { duration: 4.0 })
+        .to(panels[5], { autoAlpha: 0, y: -18, duration: 0.45, ease: 'power2.in' });
+    }
+
+    function buildScene7(tl) {
+      tl.addLabel('scene7')
+        .call(() => { updateHUD(6); clearAllPanelsExcept(6); })
+        .set('#top5-list', { autoAlpha: 0, y: 18 })
+        .to('#sky', { background: 'linear-gradient(180deg, #1d1018 0%, #592238 54%, #c9694b 100%)', duration: 1.1 }, '<')
+        .to('#world-svg', { scale: 1.14, x: -34, duration: 2.8, ease: 'sine.inOut' }, '<')
+        .fromTo(panels[6], { autoAlpha: 0, x: 30 }, { autoAlpha: 1, x: 0, duration: 0.75, ease: 'power3.out' }, '<0.15')
+        .to('#top5-list', { autoAlpha: 1, y: 0, duration: 0.85, ease: 'power3.out' }, '<0.9')
+        .to({}, { duration: 4.8 })
+        .to(panels[6], { autoAlpha: 0, x: -34, duration: 0.45, ease: 'power2.in' });
+    }
+
+    function buildScene8(tl) {
+      tl.addLabel('scene8')
+        .call(() => {
+          updateHUD(7);
+          clearAllPanelsExcept(7);
+          wins.forEach((w, idx) => w.setAttribute('opacity', idx < 3 ? '1' : '0.05'));
+        })
+        .to('#sky', { background: 'linear-gradient(180deg, #070a1c 0%, #12193b 54%, #293059 100%)', duration: 1.3 }, '<')
+        .to('#world-svg', { scale: 1.02, x: 0, duration: 1.3 }, '<')
+        .fromTo(panels[7], { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '<0.2')
+        .to({}, { duration: 4.6 })
+        .to(panels[7], { autoAlpha: 0, y: -16, duration: 0.45, ease: 'power2.in' });
+    }
+
+    function buildScene9(tl) {
+      tl.addLabel('scene9')
+        .call(() => { updateHUD(8); clearAllPanelsExcept(8); })
+        .to('#sky', { background: 'linear-gradient(180deg, #121324 0%, #2d2b47 54%, #5e475e 100%)', duration: 1.1 }, '<')
+        .fromTo('#pulse-half', { opacity: 0.9, strokeDashoffset: 90 }, { strokeDashoffset: -520, opacity: 0, duration: 2.0, ease: 'power1.out' }, '<0.1')
+        .fromTo('.paper-sig', { y: -18, opacity: 0 }, { y: 12, opacity: 0.72, stagger: 0.16, duration: 1.2, ease: 'power2.in' }, '<0.1')
+        .fromTo(panels[8], { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '<0.15')
+        .to({}, { duration: 4.4 })
+        .to(panels[8], { autoAlpha: 0, y: -16, duration: 0.45, ease: 'power2.in' });
+    }
+
+    function buildScene10(tl) {
+      tl.addLabel('scene10')
+        .call(() => {
+          updateHUD(9);
+          clearAllPanelsExcept(9);
+          wins.forEach(w => w.setAttribute('opacity', '0.92'));
+          if (!reducedMotion) burstFirework();
+        })
+        .to('#sky', { background: 'linear-gradient(180deg, #1a0f26 0%, #5b2040 54%, #d97b45 100%)', duration: 1.1 }, '<')
+        .to('#world-svg', { scale: 1.04, x: 0, duration: 1.2 }, '<')
+        .fromTo(panels[9], { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.75, ease: 'power3.out' }, '<0.15')
+        .to({}, { duration: 4.5 })
+        .to(panels[9], { autoAlpha: 0, scale: 1.03, duration: 0.45, ease: 'power2.in' });
+    }
+
+    function buildScene11(tl) {
+      tl.addLabel('scene11')
+        .call(() => { updateHUD(10); clearAllPanelsExcept(10); })
+        .to('#sky', { background: 'linear-gradient(180deg, #1f1421 0%, #4f2c3f 54%, #c4845a 100%)', duration: 1.1 }, '<')
+        .fromTo('#plane-3d', { opacity: 1, x: () => -cw * 0.35, y: () => -ch * 0.2, scale: 0.65, rotation: 10 }, { x: 0, y: 0, scale: 0.9, opacity: 0, duration: 1.25, ease: 'power2.out' }, '<')
+        .fromTo(panels[10], { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.75, ease: 'power3.out', onComplete: startTypingReply }, '<0.5')
+        .to({}, { duration: 5.5 })
+        .to(panels[10], { autoAlpha: 0, y: -16, duration: 0.45, ease: 'power2.in' });
+    }
+
+    function buildScene12(tl) {
+      tl.addLabel('scene12')
+        .call(() => {
+          updateHUD(11);
+          clearAllPanelsExcept(11);
+          wins.forEach(w => w.setAttribute('opacity', '1'));
+        })
+        .to('#sky', { background: 'linear-gradient(180deg, #22131d 0%, #6c2f3b 54%, #e89f63 100%)', duration: 1.2 }, '<')
+        .to('#world-svg', { scale: 1, x: 0, duration: 1.2 }, '<')
+        .fromTo(panels[11], { autoAlpha: 0, scale: 0.96 }, { autoAlpha: 1, scale: 1, duration: 0.85, ease: 'power3.out' }, '<0.15');
+    }
+
+    function buildMasterTimeline() {
+      if (masterTL) masterTL.kill();
+      masterTL = gsap.timeline({
+        paused: true,
+        onUpdate: () => {
+          scrubberFill.style.width = (masterTL.progress() * 100).toFixed(1) + '%';
+        }
+      });
+      buildScene1(masterTL);
+      buildScene2(masterTL);
+      buildScene3(masterTL);
+      buildScene4(masterTL);
+      buildScene5(masterTL);
+      buildScene6(masterTL);
+      buildScene7(masterTL);
+      buildScene8(masterTL);
+      buildScene9(masterTL);
+      buildScene10(masterTL);
+      buildScene11(masterTL);
+      buildScene12(masterTL);
+      return masterTL;
+    }
+
+    /* ── 6. NAVIGATION & CONTROLS ─────────────────────── */
+    function goToScene(idx, withPlane = true) {
+      if (idx < 0 || idx >= TOTAL || !masterTL) return;
+      const dir = idx >= currentScene ? 1 : -1;
+      const jump = () => {
+        masterTL.seek(sceneLabels[idx], false);
+        updateHUD(idx);
+        if (!paused) masterTL.play();
+      };
+      if (withPlane && started && idx !== currentScene) flyPlaneTransition(dir, jump);
+      else jump();
+    }
+
+    function startFilm() {
+      started = true;
+      paused = false;
+      document.getElementById('curtain').classList.add('hidden');
+      audio.play().catch(() => {});
+      buildMasterTimeline().play(0);
+    }
+
+    function replayFilm() {
+      started = true;
+      paused = false;
+      audio.currentTime = 0;
+      if (!isMuted) audio.play().catch(() => {});
+      buildMasterTimeline().play(0);
+    }
+
+    function togglePause() {
+      if (!started || !masterTL) return;
+      paused = !paused;
+      if (paused) {
+        masterTL.pause();
+        audio.pause();
+      } else {
+        masterTL.play();
+        if (!isMuted) audio.play().catch(() => {});
+      }
+    }
+
+    document.getElementById('begin-btn').addEventListener('click', startFilm);
+    document.getElementById('replay-btn').addEventListener('click', replayFilm);
+    document.getElementById('replay-all-btn').addEventListener('click', replayFilm);
+    prevBtn.addEventListener('click', () => goToScene(currentScene - 1, true));
+    nextBtn.addEventListener('click', () => goToScene(currentScene + 1, true));
+
+    const muteBtn = document.getElementById('mute-btn');
+    muteBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      audio.muted = isMuted;
+      muteBtn.textContent = isMuted ? '🔇 Muted' : '🔊 Audio';
+      muteBtn.setAttribute('aria-pressed', String(isMuted));
+    });
+
+    const motionBtn = document.getElementById('motion-btn');
+    function syncMotionLabel() {
+      motionBtn.textContent = reducedMotion ? 'Motion: Reduced' : 'Motion: Full';
+      motionBtn.setAttribute('aria-pressed', String(reducedMotion));
+    }
+    syncMotionLabel();
+    motionBtn.addEventListener('click', () => {
+      reducedMotion = !reducedMotion;
+      syncMotionLabel();
+    });
+
+    // Tap stage or Space to pause both animation & music
+    document.getElementById('stage').addEventListener('click', e => {
+      if (e.target.closest('button, a')) return;
+      togglePause();
+    });
+    document.addEventListener('keydown', e => {
+      if (!started) return;
+      if (e.code === 'Space') { e.preventDefault(); togglePause(); }
+      if (e.key === 'ArrowRight') goToScene(currentScene + 1, true);
+      if (e.key === 'ArrowLeft') goToScene(currentScene - 1, true);
+    });
+
+    // Swipe LEFT = next scene with plane carrying you forward
+    let sx = 0, down = false;
+    window.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    window.addEventListener('touchend', e => {
+      if (!started) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (dx < -45) goToScene(currentScene + 1, true);
+      else if (dx > 45) goToScene(currentScene - 1, true);
+    }, { passive: true });
+
+    window.addEventListener('mousedown', e => {
+      if (!started || e.target.closest('button, a')) return;
+      sx = e.clientX;
+      down = true;
+    });
+    window.addEventListener('mouseup', e => {
+      if (!down) return;
+      down = false;
+      const dx = e.clientX - sx;
+      if (dx < -55) goToScene(currentScene + 1, true);
+      else if (dx > 55) goToScene(currentScene - 1, true);
+    });
+
+    // Ambient flickering windows
+    setInterval(() => {
+      if (reducedMotion || !started || paused || currentScene === 2 || currentScene === 7) return;
+      const pick = wins[Math.floor(Math.random() * wins.length)];
+      pick.setAttribute('opacity', (0.2 + Math.random() * 0.72).toFixed(2));
+    }, 340);
+  </script>
+</body>
+</html>

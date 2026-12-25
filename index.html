@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>A Letter for Aarya 💌</title>
+
+  <!-- Google Fonts: Caveat (handwritten), Playfair Display (elegant), Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #fdf6e3;
+      --parchment: #f5e6c8;
+      --ink: #3b2a1a;
+      --accent: #c9956a;
+      --soft-pink: #f4c2c2;
+      --muted-rose: #e8a598;
+      --gold: #c8a96a;
+      --shadow: rgba(60,30,10,0.18);
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: #1a0e08;
+      font-family: 'Caveat', cursive;
+    }
+
+    /* ─── AMBIENT BACKGROUND ─────────────────────────── */
+    .bg {
+      position: fixed; inset: 0;
+      background: radial-gradient(ellipse at 30% 20%, #2e1810 0%, #110a06 60%, #0a0604 100%);
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8a96a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    /* floating particles */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      z-index: 1;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ─── MAIN WRAPPER ─────────────────────────────── */
+    #app {
+      position: relative;
+      z-index: 10;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ─── LANDING SCREEN ─────────────────────────────── */
+    #landing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      gap: 2rem;
+      animation: fadeInDown 1.2s ease both;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .landing-envelope {
+      font-size: 5rem;
+      animation: bobble 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(200,169,106,0.5));
+    }
+    @keyframes bobble {
+      0%,100% { transform: translateY(0) rotate(-3deg); }
+      50%      { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    .landing-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      color: var(--gold);
+      text-shadow: 0 0 30px rgba(200,169,106,0.4);
+      line-height: 1.3;
+    }
+    .landing-sub {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1rem, 3.5vw, 1.4rem);
+      color: rgba(253,246,227,0.65);
+      letter-spacing: 0.05em;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      padding: 0.85rem 2.4rem;
+      border-radius: 999px;
+      border: 2px solid;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.03em;
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.08);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .btn:hover::after { opacity: 1; }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #c8a96a, #e8c88a);
+      border-color: #c8a96a;
+      color: #3b2a1a;
+      box-shadow: 0 4px 20px rgba(200,169,106,0.4), 0 0 40px rgba(200,169,106,0.15);
+    }
+    .btn-yes:hover {
+      box-shadow: 0 6px 30px rgba(200,169,106,0.6), 0 0 60px rgba(200,169,106,0.25);
+      transform: translateY(-2px);
+    }
+    .btn-no {
+      background: transparent;
+      border-color: rgba(253,246,227,0.3);
+      color: rgba(253,246,227,0.5);
+    }
+    .btn-no:hover {
+      border-color: rgba(253,246,227,0.6);
+      color: rgba(253,246,227,0.8);
+    }
+
+    /* ─── "NO WASN'T AN OPTION" INTERLUDE ───────────── */
+    #interlude {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      gap: 1.5rem;
+    }
+    .interlude-emoji { font-size: 4rem; animation: shakeHead 0.8s ease; }
+    @keyframes shakeHead {
+      0%,100% { transform: rotate(0); }
+      25%      { transform: rotate(-15deg); }
+      75%      { transform: rotate(15deg); }
+    }
+    .interlude-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      color: var(--gold);
+      text-shadow: 0 0 20px rgba(200,169,106,0.5);
+    }
+    .interlude-sub {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: rgba(253,246,227,0.6);
+    }
+
+    /* ─── LETTER CONTAINER ───────────────────────────── */
+    #letter-stage {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cards-wrapper {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* ─── CARD ───────────────────────────────────────── */
+    .card {
+      position: absolute;
+      width: min(90vw, 480px);
+      max-height: 90vh;
+      border-radius: 18px;
+      padding: 2.4rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      overflow-y: auto;
+      scrollbar-width: none;
+      cursor: grab;
+      user-select: none;
+      transition: box-shadow 0.3s ease;
+      will-change: transform;
+
+      /* parchment effect */
+      background:
+        linear-gradient(160deg, #fdf6e3 0%, #f8edd0 40%, #f2e0b8 100%);
+      box-shadow:
+        0 0 0 1px rgba(200,169,106,0.3),
+        0 8px 40px rgba(0,0,0,0.5),
+        inset 0 1px 0 rgba(255,255,255,0.8),
+        inset 0 -1px 0 rgba(180,140,80,0.2);
+    }
+    .card::-webkit-scrollbar { display: none; }
+    .card.grabbing { cursor: grabbing; }
+
+    /* paper texture lines */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: repeating-linear-gradient(
+        transparent,
+        transparent 29px,
+        rgba(180,150,100,0.12) 30px
+      );
+      pointer-events: none;
+    }
+
+    /* red margin line */
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 56px; bottom: 0;
+      width: 1px;
+      background: rgba(220,120,100,0.25);
+      pointer-events: none;
+    }
+
+    /* ─── CARD STATES ────────────────────────────────── */
+    .card.active {
+      z-index: 5;
+      pointer-events: all;
+    }
+    .card.prev {
+      z-index: 4;
+      transform: translateX(-105%) rotate(-6deg) scale(0.92);
+      pointer-events: none;
+      opacity: 0;
+    }
+    .card.next {
+      z-index: 3;
+      transform: translateX(0) scale(0.92) rotate(2deg);
+      pointer-events: none;
+      opacity: 0.6;
+      filter: blur(1px);
+    }
+    .card.hidden {
+      z-index: 2;
+      transform: translateX(0) scale(0.86) rotate(4deg);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .card.slide-out-left {
+      animation: slideOutLeft 0.55s cubic-bezier(0.4,0,0.2,1) forwards;
+    }
+    @keyframes slideOutLeft {
+      to { transform: translateX(-130%) rotate(-15deg) scale(0.8); opacity: 0; }
+    }
+    .card.slide-out-right {
+      animation: slideOutRight 0.55s cubic-bezier(0.4,0,0.2,1) forwards;
+    }
+    @keyframes slideOutRight {
+      to { transform: translateX(130%) rotate(15deg) scale(0.8); opacity: 0; }
+    }
+    .card.slide-in-right {
+      animation: slideInRight 0.55s cubic-bezier(0.4,0,0.2,1) forwards;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(60%) scale(0.9) rotate(3deg); opacity: 0.3; }
+      to   { transform: translateX(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    .card.slide-in-left {
+      animation: slideInLeft 0.55s cubic-bezier(0.4,0,0.2,1) forwards;
+    }
+    @keyframes slideInLeft {
+      from { transform: translateX(-60%) scale(0.9) rotate(-3deg); opacity: 0.3; }
+      to   { transform: translateX(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    /* ─── CARD CONTENT ───────────────────────────────── */
+    .card-num {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      font-family: 'Caveat', cursive;
+      font-size: 0.9rem;
+      color: rgba(100,70,40,0.4);
+    }
+    .stamp {
+      position: absolute;
+      top: 0.9rem; right: 3rem;
+      font-size: 1.8rem;
+      opacity: 0.5;
+      transform: rotate(8deg);
+    }
+
+    .card h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      color: #3b2a1a;
+      line-height: 1.3;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px dashed rgba(180,140,80,0.3);
+      padding-bottom: 0.6rem;
+      width: 100%;
+    }
+
+    .card p {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.1rem, 3.8vw, 1.35rem);
+      color: #3b2a1a;
+      line-height: 1.8;
+      margin-bottom: 0.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card .highlight {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.3rem, 4.5vw, 1.7rem);
+      color: #8b3a3a;
+      display: inline-block;
+    }
+
+    .card .aside {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(0.95rem, 3vw, 1.1rem);
+      color: rgba(100,60,40,0.65);
+      font-style: italic;
+      border-left: 3px solid rgba(200,169,106,0.5);
+      padding-left: 0.8rem;
+      margin: 0.5rem 0 0.5rem 0.5rem;
+    }
+
+    .card .joke-box {
+      background: linear-gradient(135deg, rgba(200,169,106,0.15), rgba(200,169,106,0.08));
+      border: 2px dashed rgba(200,169,106,0.5);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .card .joke-box p {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      color: #3b2a1a;
+      margin: 0;
+    }
+    .card .joke-label {
+      font-family: 'Caveat', cursive;
+      font-size: 0.85rem;
+      color: rgba(100,70,40,0.5);
+      display: block;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .card .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.4rem, 4.5vw, 1.9rem);
+      color: #3b2a1a;
+      margin-top: 1.5rem;
+      text-align: right;
+      width: 100%;
+      border-top: 1px dashed rgba(180,140,80,0.3);
+      padding-top: 1rem;
+    }
+
+    /* Photo card */
+    .photo-card-img {
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      max-height: 55vh;
+      display: block;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      border: 3px solid rgba(200,169,106,0.4);
+    }
+
+    .photo-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+      color: #3b2a1a;
+      text-align: center;
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    /* ─── NAV DOTS ───────────────────────────────────── */
+    #nav-dots {
+      position: fixed;
+      bottom: 1.6rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      gap: 0.5rem;
+      z-index: 20;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(253,246,227,0.3);
+      transition: all 0.3s ease;
+    }
+    .dot.active {
+      background: var(--gold);
+      width: 22px;
+      border-radius: 4px;
+      box-shadow: 0 0 10px rgba(200,169,106,0.6);
+    }
+
+    /* ─── SWIPE HINT ─────────────────────────────────── */
+    #swipe-hint {
+      position: fixed;
+      bottom: 3.8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Caveat', cursive;
+      font-size: 0.9rem;
+      color: rgba(253,246,227,0.4);
+      display: none;
+      pointer-events: none;
+      animation: hintPulse 2.5s ease-in-out 1s 3 both;
+      white-space: nowrap;
+      z-index: 20;
+    }
+    @keyframes hintPulse {
+      0%,100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+      50%      { opacity: 0.9; transform: translateX(-50%) translateY(-4px); }
+    }
+
+    /* ─── MUSIC PLAYER ───────────────────────────────── */
+    #music-player {
+      position: fixed;
+      top: 1rem; right: 1rem;
+      z-index: 50;
+      display: none;
+    }
+    #music-btn {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: 2px solid rgba(200,169,106,0.6);
+      background: rgba(26,14,8,0.8);
+      backdrop-filter: blur(10px);
+      color: var(--gold);
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    #music-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px rgba(200,169,106,0.3);
+    }
+    #music-btn.playing { animation: musicPulse 1.5s ease-in-out infinite; }
+    @keyframes musicPulse {
+      0%,100% { box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 0 0 rgba(200,169,106,0.4); }
+      50%      { box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 0 10px rgba(200,169,106,0); }
+    }
+
+    /* ─── UTILITY ────────────────────────────────────── */
+    .hidden-el { display: none !important; }
+    .fade-out { animation: fadeOut 0.4s ease forwards; }
+    .fade-in  { animation: fadeInAnim 0.6s ease forwards; }
+    @keyframes fadeOut    { to { opacity: 0; pointer-events: none; } }
+    @keyframes fadeInAnim { from { opacity: 0; } to { opacity: 1; } }
+
+    /* hearts floating */
+    .heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.4rem;
+      animation: heartFloat 3s ease forwards;
+      z-index: 100;
+    }
+    @keyframes heartFloat {
+      0%   { transform: translateY(0) scale(0.5); opacity: 1; }
+      100% { transform: translateY(-180px) scale(1.2); opacity: 0; }
+    }
+
+    /* scroll indicator inside card */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 0.6rem;
+      right: 50%;
+      transform: translateX(50%);
+      font-size: 0.8rem;
+      color: rgba(100,70,40,0.4);
+      animation: bounce 2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(50%) translateY(0); }
+      50%      { transform: translateX(50%) translateY(-5px); }
+    }
+
+    /* wax seal */
+    .wax-seal {
+      position: absolute;
+      bottom: -15px; left: 50%; transform: translateX(-50%);
+      font-size: 2.5rem;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+    }
+
+    /* ─── AUDIO PROMPT PILL ──────────────────────────── */
+    .mind-audio-pill {
+      margin-top: 0.4rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(200,169,106,0.45);
+      background: rgba(200,169,106,0.1);
+      color: rgba(253,246,227,0.85);
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+    }
+    .mind-audio-pill:hover {
+      background: rgba(200,169,106,0.22);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 18px rgba(200,169,106,0.25);
+    }
+    .mind-audio-pill.active-audio {
+      background: rgba(200,169,106,0.25);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    #music-player {
+      display: none;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    #music-prompt-tag {
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(200,169,106,0.5);
+      background: rgba(26,14,8,0.85);
+      backdrop-filter: blur(10px);
+      color: var(--gold);
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+    #music-prompt-tag:hover {
+      transform: scale(1.04);
+      background: rgba(200,169,106,0.2);
+    }
+
+    /* ─── SECRET CLICKABLE DECORATIONS ──────────────── */
+    .secret-trigger {
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      pointer-events: auto;
+    }
+    .secret-trigger:hover {
+      transform: scale(1.2) rotate(12deg);
+      filter: drop-shadow(0 0 8px rgba(200,169,106,0.7));
+    }
+    #hidden-star {
+      position: fixed;
+      bottom: 1.2rem;
+      left: 1.2rem;
+      font-size: 1rem;
+      color: rgba(200,169,106,0.25);
+      cursor: pointer;
+      z-index: 25;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+    #hidden-star:hover {
+      color: var(--gold);
+      transform: scale(1.4) rotate(45deg);
+      text-shadow: 0 0 12px rgba(200,169,106,0.8);
+    }
+
+    /* ─── SPONTANEOUS POP-UPS ────────────────────────── */
+    #popup-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 1.5rem 1rem 5.5rem;
+      pointer-events: none;
+    }
+    .popup-box {
+      pointer-events: auto;
+      width: min(92vw, 370px);
+      background: rgba(28, 16, 10, 0.94);
+      border: 1.5px solid rgba(200,169,106,0.55);
+      border-radius: 18px;
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 14px 45px rgba(0,0,0,0.65), 0 0 25px rgba(200,169,106,0.15);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      color: var(--cream);
+      animation: popSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes popSlideUp {
+      from { opacity: 0; transform: translateY(25px) scale(0.92); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .popup-box.shake {
+      animation: popShake 0.45s ease;
+    }
+    @keyframes popShake {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1deg); }
+      40% { transform: translateX(8px) rotate(1deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .popup-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+    .popup-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: rgba(253,246,227,0.85);
+      margin-bottom: 0.9rem;
+      line-height: 1.35;
+    }
+    .popup-btns {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .popup-btn {
+      padding: 0.45rem 1.15rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(200,169,106,0.6);
+      background: rgba(200,169,106,0.14);
+      color: var(--cream);
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .popup-btn:hover {
+      background: var(--gold);
+      color: #2b1a0e;
+      transform: translateY(-2px);
+    }
+
+    /* ─── OVERLAYS (MINI-GAME, CINEMATIC, SECRET) ───── */
+    .stage-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      animation: fadeInAnim 0.45s ease forwards;
+    }
+    #minigame-overlay {
+      background: rgba(16, 9, 5, 0.88);
+    }
+    #cinematic-overlay {
+      background: rgba(6, 3, 2, 0.93);
+    }
+    #secret-overlay {
+      background: rgba(18, 10, 6, 0.86);
+    }
+    .overlay-card {
+      width: min(92vw, 420px);
+      background: linear-gradient(155deg, rgba(38,22,13,0.96), rgba(20,11,6,0.98));
+      border: 1.5px solid rgba(200,169,106,0.5);
+      border-radius: 22px;
+      padding: 2rem 1.6rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.75), 0 0 40px rgba(200,169,106,0.12);
+      color: var(--cream);
+    }
+    .overlay-heading {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.7rem, 5vw, 2.3rem);
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+      line-height: 1.25;
+    }
+    .overlay-text {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.15rem, 3.8vw, 1.45rem);
+      color: rgba(253,246,227,0.88);
+      line-height: 1.5;
+      margin-bottom: 1.3rem;
+    }
+    .overlay-btns {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    #game-arena {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 85;
+    }
+    #catch-heart-btn {
+      position: fixed;
+      pointer-events: auto;
+      font-size: 3rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      filter: drop-shadow(0 0 18px rgba(255, 90, 120, 0.75));
+      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
+      user-select: none;
+      z-index: 90;
+    }
+    #catch-heart-btn:active {
+      transform: scale(1.35);
+    }
+    .game-score-pill {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(200,169,106,0.5);
+      background: rgba(200,169,106,0.15);
+      color: var(--gold);
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ─── ACTIVITIES SIDE TAB & DRAWER ───────────────── */
+    #activities-toggle {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 55;
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(200,169,106,0.55);
+      background: rgba(26,14,8,0.85);
+      backdrop-filter: blur(10px);
+      color: var(--gold);
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.45);
+      transition: all 0.25s ease;
+    }
+    #activities-toggle:hover {
+      transform: translateY(-2px);
+      background: rgba(200,169,106,0.2);
+    }
+
+    #activities-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 64;
+      display: none;
+      backdrop-filter: blur(2px);
+    }
+
+    #activities-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(85vw, 320px);
+      background: linear-gradient(165deg, rgba(32,18,10,0.97), rgba(16,9,5,0.99));
+      border-right: 1.5px solid rgba(200,169,106,0.4);
+      box-shadow: 12px 0 40px rgba(0,0,0,0.7);
+      z-index: 65;
+      transform: translateX(-105%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 1.4rem 1.2rem;
+      color: var(--cream);
+    }
+    #activities-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(200,169,106,0.3);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .drawer-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.7rem;
+      color: var(--gold);
+    }
+    .drawer-close {
+      background: none;
+      border: none;
+      color: rgba(253,246,227,0.6);
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+    }
+    .drawer-close:hover { color: var(--cream); }
+
+    .drawer-progress {
+      font-family: 'Caveat', cursive;
+      font-size: 1.05rem;
+      color: rgba(253,246,227,0.65);
+      margin-bottom: 0.9rem;
+    }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+    .activity-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid rgba(200,169,106,0.28);
+      background: rgba(200,169,106,0.07);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      color: var(--cream);
+      width: 100%;
+    }
+    .activity-item:hover {
+      background: rgba(200,169,106,0.18);
+      border-color: rgba(200,169,106,0.65);
+      transform: translateX(3px);
+    }
+    .activity-item.done {
+      border-color: rgba(74, 222, 128, 0.45);
+      background: rgba(74, 222, 128, 0.08);
+    }
+    .activity-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .activity-name {
+      font-family: 'Caveat', cursive;
+      font-size: 1.18rem;
+      line-height: 1.2;
+    }
+    .activity-desc {
+      font-family: 'Caveat', cursive;
+      font-size: 0.9rem;
+      color: rgba(253,246,227,0.55);
+    }
+    .activity-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(200,169,106,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      color: transparent;
+      transition: all 0.25s ease;
+    }
+    .activity-item.done .activity-check {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.55);
+    }
+
+    /* ─── FRIENDSHIP METER OVERLAY ───────────────────── */
+    #friendship-overlay {
+      background: rgba(14, 8, 4, 0.9);
+    }
+    .meter-track {
+      width: 100%;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(200,169,106,0.45);
+      overflow: hidden;
+      margin: 0.8rem 0 0.5rem;
+      position: relative;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #c8a96a, #f59e0b, #ef4444, #22c55e);
+      transition: width 0.06s linear;
+      box-shadow: 0 0 16px rgba(200,169,106,0.55);
+    }
+    .meter-stats {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .tap-fast-btn {
+      padding: 0.95rem 2.2rem;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #c8a96a, #e8c88a);
+      color: #2e1810;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(200,169,106,0.4);
+      transition: transform 0.08s ease;
+      user-select: none;
+    }
+    .tap-fast-btn:active {
+      transform: scale(0.93);
+    }
+
+    /* ─── PORTAL QUICK LINKS ─────────────────────────── */
+    .portal-bar {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 0.8rem;
+      max-width: 680px;
+    }
+    .portal-chip {
+      padding: 0.65rem 1.25rem;
+      border-radius: 14px;
+      border: 1px solid rgba(200,169,106,0.45);
+      background: rgba(25,13,8,0.72);
+      color: var(--cream);
+      text-decoration: none;
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      backdrop-filter: blur(10px);
+      transition: all 0.25s ease;
+    }
+    .portal-chip:hover {
+      background: rgba(200,169,106,0.22);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ─── FULLSCREEN WRAPPED POPUP ───────────────────── */
+    #wrapped-fullscreen-overlay {
+      background: radial-gradient(circle at 50% 30%, rgba(78,34,22,0.96), rgba(14,8,5,0.99));
+      z-index: 95;
+    }
+    .wrapped-fs-box {
+      width: min(94vw, 760px);
+      padding: clamp(2rem, 5vw, 3.6rem) clamp(1.5rem, 4vw, 3rem);
+      border-radius: 28px;
+      border: 1.5px solid rgba(200,169,106,0.55);
+      background: linear-gradient(155deg, rgba(44,22,13,0.94), rgba(18,10,6,0.98));
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 60px rgba(200,169,106,0.16);
+      text-align: center;
+    }
+    .wrapped-fs-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.4rem, 7vw, 4.4rem);
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .wrapped-fs-sub {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.3rem, 3.2vw, 1.9rem);
+      color: rgba(253,246,227,0.88);
+      margin-bottom: 1.8rem;
+    }
+    .wrapped-fs-actions {
+      display: flex;
+      gap: 0.9rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── RESPONSIVE TWEAKS ──────────────────────────── */
+    @media (max-width: 400px) {
+      .card { padding: 1.8rem 1.4rem 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Ambient background -->
+<div class="bg" id="bg"></div>
+
+<!-- App root -->
+<div id="app">
+
+  <!-- ══ LANDING SCREEN ══════════════════════════════ -->
+  <div id="landing">
+    <div class="landing-envelope">💌</div>
+    <div class="landing-title">You've got mail,<br/>Aarya</div>
+    <div class="landing-sub">Someone's been writing to you for a while…<br/>Are you ready to open it?</div>
+    <div class="btn-row">
+      <button class="btn btn-yes" id="btn-yes" onclick="handleYes()">Yes, open it ✨</button>
+      <button class="btn btn-no" id="btn-no" onclick="handleNo()">Not really</button>
+    </div>
+    <button class="mind-audio-pill" id="landing-audio-btn" onclick="toggleMindAudio()">
+      <span id="landing-audio-icon">🎧</span>
+      <span id="landing-audio-label">do you want to hear whats in my mind hehe</span>
+    </button>
+    <div class="portal-bar">
+      <a class="portal-chip" href="two-rooftops.html">🎬 Two Rooftops (Call Wrapped)</a>
+      <a class="portal-chip" href="Vibhu%20and%20aarya%20Wrapped.html">💌 Vibhu &amp; Aarya Wrapped</a>
+    </div>
+  </div>
+
+  <!-- ══ INTERLUDE ════════════════════════════════════ -->
+  <div id="interlude">
+    <div class="interlude-emoji">😌</div>
+    <div class="interlude-text">"No" wasn't an option anyway.</div>
+    <div class="interlude-sub">Just so you know. Opening now…</div>
+  </div>
+
+  <!-- ══ LETTER STAGE ══════════════════════════════════ -->
+  <div id="letter-stage">
+    <div class="cards-wrapper" id="cards-wrapper">
+
+      <!-- CARD 1: Greeting -->
+      <div class="card active" id="card-0" data-index="0">
+        <span class="stamp secret-trigger" onclick="openSecret()" title="👀">📮</span>
+        <span class="card-num">1 / 6</span>
+        <h1>To Aarya,</h1>
+        <p>My actual favourite junior 🌟</p>
+        <p>It was very weird to me that you have never received any letters...</p>
+        <p class="aside">because in my thoughts and dreams,<br/>I have sent many.</p>
+        <div class="scroll-indicator">↓ swipe →</div>
+      </div>
+
+      <!-- CARD 2: Many conversations -->
+      <div class="card next" id="card-1" data-index="1">
+        <span class="stamp">✉️</span>
+        <span class="card-num">2 / 6</span>
+        <h1>Many<br/>conversations…</h1>
+        <p>Many conversations we had.</p>
+        <p><span class="highlight">The laughs we had together.</span></p>
+        <p>But I guess if you did not get them,</p>
+        <p class="aside">the postman must have made a mistake.</p>
+      </div>
+
+      <!-- CARD 3: But you get this one -->
+      <div class="card hidden" id="card-2" data-index="2">
+        <span class="stamp">🕊️</span>
+        <span class="card-num">3 / 6</span>
+        <h1>But you would definitely get this one.</h1>
+        <p>Because this one — I'm sending myself.</p>
+        <p>No postman. No mistake. Just this.</p>
+        <p style="margin-top:1rem;">Right here. Right now.</p>
+      </div>
+
+      <!-- CARD 4: The joke -->
+      <div class="card hidden" id="card-3" data-index="3">
+        <span class="stamp">😂</span>
+        <span class="card-num">4 / 6</span>
+        <h1>Okay wait —</h1>
+        <p>Isn't this getting <em>too</em> romantic??</p>
+        <div class="joke-box">
+          <span class="joke-label">📌 Jokes on the website</span>
+          <p>We're <span style="font-size:1.6rem; color:#8b3a3a;">"just friends"</span></p>
+          <p style="font-size:1rem; margin-top:0.4rem; color:rgba(60,30,20,0.6);">👀 totally, completely, absolutely</p>
+        </div>
+        <p class="aside">Don't overthink it. Or do. Up to you.</p>
+      </div>
+
+      <!-- CARD 5: Signature -->
+      <div class="card hidden" id="card-4" data-index="4">
+        <span class="stamp">🖊️</span>
+        <span class="card-num">5 / 6</span>
+        <h1>Always,</h1>
+        <p style="margin-bottom:2rem;">With all the undelivered letters,<br/>with every inside joke,<br/>with the kind of warmth that<br/><span class="highlight">doesn't need a label —</span></p>
+        <div class="signature">
+          yours<br/>
+          <span style="font-size:clamp(1.8rem,6vw,2.6rem);">Vibhu</span> 💛
+        </div>
+        <div class="wax-seal secret-trigger" onclick="openSecret()" title="👀">💌</div>
+      </div>
+
+      <!-- CARD 6: Photo -->
+      <div class="card hidden" id="card-5" data-index="5">
+        <span class="card-num">6 / 6</span>
+        <h1 style="font-size:clamp(1.2rem,4vw,1.6rem); margin-bottom:1rem;">And just so you remember…</h1>
+        <img src="photo.jpg" alt="A moment" class="photo-card-img" />
+        <p class="photo-caption">Some things don't need words. 🤍</p>
+      </div>
+
+    </div><!-- /cards-wrapper -->
+  </div><!-- /letter-stage -->
+
+</div><!-- /app -->
+
+<!-- Navigation dots -->
+<div id="nav-dots"></div>
+
+<!-- Swipe hint -->
+<div id="swipe-hint">← swipe to turn the page →</div>
+
+<!-- Activities Side Tab & Drawer -->
+<button id="activities-toggle" onclick="toggleActivitiesDrawer()">
+  <span>✨ Activities</span>
+  <span id="activities-count">(0/7)</span>
+</button>
+<div id="activities-backdrop" onclick="closeActivitiesDrawer()"></div>
+<aside id="activities-drawer">
+  <div class="drawer-header">
+    <div class="drawer-title">Side Quests ✨</div>
+    <button class="drawer-close" onclick="closeActivitiesDrawer()" title="Close">✕</button>
+  </div>
+  <div class="drawer-progress" id="drawer-progress">0 of 6 completed</div>
+  <div class="activity-list" id="activity-list"></div>
+</aside>
+
+<!-- Hidden star secret trigger -->
+<div id="hidden-star" onclick="openSecret()" title="✦">✦</div>
+
+<!-- Music player -->
+<div id="music-player">
+  <button id="music-prompt-tag" onclick="toggleMusic()">🎧 do you want to hear whats in my mind hehe</button>
+  <button id="music-btn" onclick="toggleMusic()" title="Toggle background music">🎵</button>
+</div>
+
+<!-- Spontaneous Pop-up Layer -->
+<div id="popup-layer"></div>
+
+<!-- Mini-Game Overlay -->
+<div class="stage-overlay" id="minigame-overlay">
+  <div class="overlay-card" id="minigame-card">
+    <div class="overlay-heading" id="minigame-title">Okay, enough reading.</div>
+    <div class="overlay-text" id="minigame-desc">One completely unnecessary test.<br/>Catch the heart ❤️</div>
+    <div class="game-score-pill" id="game-score-pill">0 / 4 caught</div>
+  </div>
+  <div id="game-arena">
+    <button id="catch-heart-btn" onclick="catchHeart()">❤️</button>
+  </div>
+</div>
+
+<!-- Friendship Meter Overlay -->
+<div class="stage-overlay" id="friendship-overlay">
+  <div class="overlay-card">
+    <div class="overlay-heading" id="friendship-title">Friendship Meter 🤝</div>
+    <div class="overlay-text" id="friendship-desc">Tap as fast as you can to max it out!<br/>If you slow down, it drops 👀</div>
+    <div class="meter-track">
+      <div class="meter-fill" id="friendship-fill"></div>
+    </div>
+    <div class="meter-stats">
+      <span id="friendship-level">Acquaintances 😐</span>
+      <span id="friendship-pct">0%</span>
+    </div>
+    <div id="friendship-actions">
+      <button class="tap-fast-btn" id="friendship-tap-btn" onclick="tapFriendshipMeter()">Tap fast! 💛</button>
+    </div>
+    <div style="margin-top:0.9rem;">
+      <button class="popup-btn" onclick="closeFriendshipMeter()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cinematic Question Overlay -->
+<div class="stage-overlay" id="cinematic-overlay">
+  <div class="overlay-card">
+    <div class="overlay-heading" id="cinematic-title">Important question.</div>
+    <div class="overlay-text" id="cinematic-question">Would you still read this if you knew how long it took me to make?</div>
+    <div class="overlay-btns" id="cinematic-btns"></div>
+  </div>
+</div>
+
+<!-- Secret Interaction Overlay -->
+<div class="stage-overlay" id="secret-overlay">
+  <div class="overlay-card">
+    <div class="overlay-heading" id="secret-title">You found something you're not supposed to find.</div>
+    <div class="overlay-text" id="secret-text">Interesting… 👀<br/>You really do notice the little details, huh?</div>
+    <div class="overlay-btns" id="secret-btns">
+      <button class="popup-btn" onclick="secretChoice('guilty')">Maybe 😌</button>
+      <button class="popup-btn" onclick="secretChoice('accident')">Total accident</button>
+    </div>
+  </div>
+</div>
+
+<!-- Full-screen 2026 Wrapped Popup -->
+<div class="stage-overlay" id="wrapped-fullscreen-overlay">
+  <div class="wrapped-fs-box">
+    <div class="wrapped-fs-title">2026 Wrapped ✨</div>
+    <div class="wrapped-fs-sub">wanna see?</div>
+    <div class="wrapped-fs-actions">
+      <button class="btn btn-yes" onclick="openTwoRooftops()">🎬 Two Rooftops (Call Wrapped)</button>
+      <button class="btn btn-yes" onclick="openAaryaWrapped()">💌 Vibhu &amp; Aarya Wrapped</button>
+      <button class="btn btn-no" onclick="dismissWrappedPopup()">Back to letter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Embedded Audio -->
+<audio id="bg-audio" src="song.mp3" loop preload="auto"></audio>
+
+<script>
+  /* ══ EASY-TO-EDIT EXPERIENCE CONFIG ═════════════════ */
+  const EXPERIENCE_CONFIG = {
+    cinematicQuestion: {
+      title: "Important question.",
+      question: "Would you still read this if you knew how long it took me to make?",
+      options: [
+        { label: "Yes, obviously 💛", reply: "Good answer. Worth every minute then." },
+        { label: "Depends how long 👀", reply: "Let's just say… longer than I'll ever admit." },
+        { label: "I'm already here aren't I?", reply: "Fair point. Carry on 😌" }
+      ]
+    },
+    miniGameTargetClicks: 4
+  };
+
+  /* ══ PARTICLES ══════════════════════════════════════ */
+  (function spawnParticles() {
+    const bg = document.getElementById('bg');
+    const colors = ['rgba(200,169,106,0.4)','rgba(240,200,160,0.3)','rgba(253,246,227,0.2)','rgba(220,150,120,0.3)'];
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 5 + 2;
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random()*100}%;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        animation-duration:${Math.random()*15+8}s;
+        animation-delay:${Math.random()*10}s;
+      `;
+      bg.appendChild(p);
+    }
+  })();
+
+  /* ══ EMBEDDED AUDIO PLAYER ══════════════════════════ */
+  const bgAudio = document.getElementById('bg-audio');
+  bgAudio.volume = 0.55;
+  let musicPlaying = false;
+  let userTouchedAudio = false;
+
+  function syncAudioUI() {
+    const btn = document.getElementById('music-btn');
+    const tag = document.getElementById('music-prompt-tag');
+    const landingBtn = document.getElementById('landing-audio-btn');
+    const landingIcon = document.getElementById('landing-audio-icon');
+    const landingLabel = document.getElementById('landing-audio-label');
+
+    if (musicPlaying) {
+      btn.textContent = '🔇';
+      btn.classList.add('playing');
+      if (tag) tag.textContent = '🎵 playing what\'s in my mind…';
+      if (landingBtn) landingBtn.classList.add('active-audio');
+      if (landingIcon) landingIcon.textContent = '🔊';
+      if (landingLabel) landingLabel.textContent = 'playing what\'s in my mind hehe ✨';
+    } else {
+      btn.textContent = '🎵';
+      btn.classList.remove('playing');
+      if (tag) tag.textContent = '🎧 do you want to hear whats in my mind hehe';
+      if (landingBtn) landingBtn.classList.remove('active-audio');
+      if (landingIcon) landingIcon.textContent = '🎧';
+      if (landingLabel) landingLabel.textContent = 'do you want to hear whats in my mind hehe';
+    }
+  }
+
+  function startMusic() {
+    bgAudio.play().then(() => {
+      musicPlaying = true;
+      syncAudioUI();
+    }).catch(() => {
+      // Autoplay blocked until user clicks the audio pill
+      musicPlaying = false;
+      syncAudioUI();
+    });
+  }
+
+  function toggleMusic() {
+    userTouchedAudio = true;
+    if (musicPlaying) {
+      bgAudio.pause();
+      musicPlaying = false;
+      syncAudioUI();
+    } else {
+      startMusic();
+    }
+  }
+
+  function toggleMindAudio() {
+    toggleMusic();
+    spawnHearts(3);
+  }
+
+  /* ══ LANDING LOGIC ══════════════════════════════════ */
+  let noClickCount = 0;
+  function handleYes() {
+    spawnHearts(5);
+    if (!musicPlaying && userTouchedAudio === false) {
+      // Gently start music on gesture if they haven't explicitly paused it
+      startMusic();
+    }
+    if (noClickCount === 0) {
+      showInterlude();
+    } else {
+      openLetter();
+    }
+  }
+
+  function handleNo() {
+    noClickCount++;
+    const btn = document.getElementById('btn-no');
+    const msgs = [
+      "Try again 🙃",
+      "Still not right…",
+      "One more time?",
+      "Okay hit Yes already 😤",
+      "🫡"
+    ];
+    btn.textContent = msgs[Math.min(noClickCount - 1, msgs.length - 1)];
+    btn.style.borderColor = 'rgba(253,246,227,0.5)';
+    btn.style.color = 'rgba(253,246,227,0.7)';
+    const yes = document.getElementById('btn-yes');
+    yes.style.transform = 'scale(1.08) translateY(-2px)';
+    setTimeout(() => yes.style.transform = '', 400);
+  }
+
+  function showInterlude() {
+    const landing = document.getElementById('landing');
+    const interlude = document.getElementById('interlude');
+    landing.classList.add('fade-out');
+    setTimeout(() => {
+      landing.style.display = 'none';
+      interlude.style.display = 'flex';
+      interlude.classList.add('fade-in');
+      setTimeout(() => openLetter(), 2200);
+    }, 400);
+  }
+
+  function openLetter() {
+    const landing = document.getElementById('landing');
+    const interlude = document.getElementById('interlude');
+    if (landing.style.display !== 'none') {
+      landing.classList.add('fade-out');
+      setTimeout(() => { landing.style.display = 'none'; }, 350);
+    }
+    interlude.classList.add('fade-out');
+    setTimeout(() => {
+      interlude.style.display = 'none';
+      showLetterStage();
+    }, 400);
+  }
+
+  function showLetterStage() {
+    const stage = document.getElementById('letter-stage');
+    const dots = document.getElementById('nav-dots');
+    const hint = document.getElementById('swipe-hint');
+    const musicEl = document.getElementById('music-player');
+    const actToggle = document.getElementById('activities-toggle');
+
+    stage.style.display = 'block';
+    stage.classList.add('fade-in');
+    dots.style.display = 'flex';
+    hint.style.display = 'block';
+    musicEl.style.display = 'flex';
+    actToggle.style.display = 'inline-flex';
+
+    buildDots();
+    initSwipe();
+    renderActivitiesDrawer();
+    if (!musicPlaying && !userTouchedAudio) startMusic();
+    syncAudioUI();
+  }
+
+  /* ══ NAV DOTS & STATE ═══════════════════════════════ */
+  const TOTAL = 6;
+  let currentCard = 0;
+  let interactionLocked = false;
+
+  function buildDots() {
+    const dots = document.getElementById('nav-dots');
+    dots.innerHTML = '';
+    for (let i = 0; i < TOTAL; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => { if (!interactionLocked) goTo(i); };
+      dots.appendChild(d);
+    }
+  }
+
+  function updateDots() {
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.className = 'dot' + (i === currentCard ? ' active' : '');
+    });
+  }
+
+  /* ══ SWIPE / DRAG LOGIC ═════════════════════════════ */
+  function initSwipe() {
+    const wrapper = document.getElementById('cards-wrapper');
+    let startX, isDragging = false, currentX = 0;
+    const THRESHOLD = 80;
+
+    wrapper.addEventListener('touchstart', e => {
+      if (interactionLocked) return;
+      startX = e.touches[0].clientX;
+      isDragging = true;
+    }, { passive: true });
+
+    wrapper.addEventListener('touchmove', e => {
+      if (!isDragging || interactionLocked) return;
+      const dx = e.touches[0].clientX - startX;
+      currentX = dx;
+      liveCard().style.transform = `translateX(${dx * 0.4}px) rotate(${dx * 0.03}deg)`;
+    }, { passive: true });
+
+    wrapper.addEventListener('touchend', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      liveCard().style.transform = '';
+      if (!interactionLocked) {
+        if (currentX < -THRESHOLD) next();
+        else if (currentX > THRESHOLD) prev();
+      }
+      currentX = 0;
+    });
+
+    wrapper.addEventListener('mousedown', e => {
+      if (interactionLocked || e.target.closest('.secret-trigger')) return;
+      startX = e.clientX;
+      isDragging = true;
+      liveCard().classList.add('grabbing');
+    });
+    window.addEventListener('mousemove', e => {
+      if (!isDragging || interactionLocked) return;
+      const dx = e.clientX - startX;
+      currentX = dx;
+      liveCard().style.transform = `translateX(${dx * 0.4}px) rotate(${dx * 0.03}deg)`;
+    });
+    window.addEventListener('mouseup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      liveCard().classList.remove('grabbing');
+      liveCard().style.transform = '';
+      if (!interactionLocked) {
+        if (currentX < -THRESHOLD) next();
+        else if (currentX > THRESHOLD) prev();
+      }
+      currentX = 0;
+    });
+
+    document.addEventListener('keydown', e => {
+      if (interactionLocked) return;
+      if (e.key === 'ArrowRight') next();
+      if (e.key === 'ArrowLeft') prev();
+    });
+  }
+
+  function liveCard() {
+    return document.getElementById('card-' + currentCard);
+  }
+
+  function goTo(index) {
+    if (index === currentCard || index < 0 || index >= TOTAL) return;
+    const dir = index > currentCard ? 'forward' : 'back';
+    if (dir === 'forward') {
+      advanceOne('forward', currentCard, index);
+    } else {
+      advanceOne('back', currentCard, index);
+    }
+  }
+
+  function next() { if (currentCard < TOTAL - 1) advanceOne('forward', currentCard, currentCard + 1); }
+  function prev() { if (currentCard > 0) advanceOne('back', currentCard, currentCard - 1); }
+
+  function advanceOne(dir, fromIndex, toIndex) {
+    const fromCard = document.getElementById('card-' + fromIndex);
+    const toCard   = document.getElementById('card-' + toIndex);
+
+    fromCard.style.transform = '';
+    toCard.style.transform = '';
+
+    if (dir === 'forward') {
+      fromCard.className = 'card slide-out-left';
+      toCard.className   = 'card slide-in-right';
+    } else {
+      fromCard.className = 'card slide-out-right';
+      toCard.className   = 'card slide-in-left';
+    }
+
+    setTimeout(() => {
+      fromCard.className = dir === 'forward' ? 'card prev' : 'card next';
+      toCard.className   = 'card active';
+      currentCard = toIndex;
+      updateDots();
+      spawnHearts(2);
+      onCardArrived(toIndex);
+    }, 500);
+  }
+
+  /* ══ EXPERIENCE EVENTS CONTROLLER ═══════════════════ */
+  const triggered = {
+    popup1: false,
+    minigame: false,
+    popup2: false,
+    cinematic: false,
+    wrapped: false
+  };
+
+  function onCardArrived(index) {
+    if (index === 1 && !triggered.popup1) {
+      triggered.popup1 = true;
+      setTimeout(() => {
+        if (currentCard === 1 && !interactionLocked) showPopup1();
+      }, 950);
+    } else if (index === 2 && !triggered.minigame) {
+      triggered.minigame = true;
+      setTimeout(() => {
+        if (currentCard === 2 && !interactionLocked) startMiniGame();
+      }, 750);
+    } else if (index === 3 && !triggered.popup2) {
+      triggered.popup2 = true;
+      setTimeout(() => {
+        if (currentCard === 3 && !interactionLocked) showPopup2();
+      }, 1100);
+    } else if (index === 4 && !triggered.cinematic) {
+      triggered.cinematic = true;
+      setTimeout(() => {
+        if (currentCard === 4 && !interactionLocked) showCinematicQuestion();
+      }, 900);
+    } else if (index === 5 && !triggered.wrapped) {
+      triggered.wrapped = true;
+      setTimeout(() => {
+        if (currentCard === 5 && !interactionLocked) showWrappedPopup();
+      }, 1200);
+    }
+  }
+
+  function showWrappedPopup() {
+    interactionLocked = true;
+    document.getElementById('wrapped-fullscreen-overlay').style.display = 'flex';
+  }
+
+  function openTwoRooftops() {
+    markActivityDone('wrapped');
+    spawnHearts(6);
+    window.location.href = 'two-rooftops.html';
+  }
+
+  function openAaryaWrapped() {
+    markActivityDone('wrapped');
+    spawnHearts(6);
+    window.location.href = 'Vibhu%20and%20aarya%20Wrapped.html';
+  }
+
+  function dismissWrappedPopup() {
+    const overlay = document.getElementById('wrapped-fullscreen-overlay');
+    overlay.classList.add('fade-out');
+    setTimeout(() => {
+      overlay.style.display = 'none';
+      overlay.classList.remove('fade-out');
+      interactionLocked = false;
+    }, 380);
+  }
+
+  /* ── 1. RANDOM POP-UP MOMENTS ────────────────────── */
+  function showPopupBox(htmlContent) {
+    const layer = document.getElementById('popup-layer');
+    layer.innerHTML = `<div class="popup-box" id="active-popup">${htmlContent}</div>`;
+    layer.style.display = 'flex';
+  }
+
+  function closePopup(delay = 1400) {
+    const box = document.getElementById('active-popup');
+    setTimeout(() => {
+      if (box) box.classList.add('fade-out');
+      setTimeout(() => {
+        const layer = document.getElementById('popup-layer');
+        layer.style.display = 'none';
+        layer.innerHTML = '';
+      }, 380);
+    }, delay);
+  }
+
+  function showPopup1() {
+    showPopupBox(`
+      <div class="popup-title">Wait...</div>
+      <div class="popup-sub">you're actually reading this?</div>
+      <div class="popup-btns">
+        <button class="popup-btn" onclick="answerPopup1('yes')">Yes</button>
+        <button class="popup-btn" onclick="answerPopup1('no')">No</button>
+      </div>
+    `);
+  }
+
+  function answerPopup1(ans) {
+    markActivityDone('popup1');
+    const box = document.getElementById('active-popup');
+    if (ans === 'yes') {
+      spawnHearts(6);
+      box.innerHTML = `<div class="popup-title">Okay good 👀</div><div class="popup-sub">Carry on then, don't mind me.</div>`;
+    } else {
+      box.classList.add('shake');
+      box.innerHTML = `<div class="popup-title">Liar.</div><div class="popup-sub">You literally swiped to page 2.</div>`;
+    }
+    closePopup(1500);
+  }
+
+  function showPopup2() {
+    showPopupBox(`
+      <div class="popup-title">Quick question...</div>
+      <div class="popup-sub">Be honest.<br/>Do you like me?</div>
+      <div class="popup-btns">
+        <button class="popup-btn" onclick="answerPopup2('obviously')">Obviously</button>
+        <button class="popup-btn" onclick="answerPopup2('maybe')">Maybe...</button>
+        <button class="popup-btn" onclick="answerPopup2('nope')">Absolutely not 💀</button>
+      </div>
+    `);
+  }
+
+  function answerPopup2(ans) {
+    markActivityDone('popup2');
+    const box = document.getElementById('active-popup');
+    if (ans === 'obviously') {
+      spawnHearts(8);
+      box.innerHTML = `<div class="popup-title">Knew it 😌</div><div class="popup-sub">Screenshot saved. (jk)</div>`;
+    } else if (ans === 'maybe') {
+      spawnHearts(3);
+      box.innerHTML = `<div class="popup-title">Hmm…</div><div class="popup-sub">"Maybe" is basically a yes in disguise.</div>`;
+    } else {
+      box.classList.add('shake');
+      box.innerHTML = `<div class="popup-title">Ouch 💀</div><div class="popup-sub">Okay, pretending I didn't see that.</div>`;
+    }
+    closePopup(1600);
+  }
+
+  /* ── 2. RANDOM MINI GAME ─────────────────────────── */
+  let gameCaught = 0;
+  function startMiniGame() {
+    interactionLocked = true;
+    gameCaught = 0;
+    const overlay = document.getElementById('minigame-overlay');
+    const title = document.getElementById('minigame-title');
+    const desc = document.getElementById('minigame-desc');
+    const pill = document.getElementById('game-score-pill');
+    const heartBtn = document.getElementById('catch-heart-btn');
+
+    title.textContent = "Okay, enough reading.";
+    desc.innerHTML = "One completely unnecessary test.<br/>Catch the heart ❤️";
+    pill.textContent = `0 / ${EXPERIENCE_CONFIG.miniGameTargetClicks} caught`;
+    heartBtn.style.display = 'block';
+    overlay.style.display = 'flex';
+    moveHeartRandomly();
+  }
+
+  function moveHeartRandomly() {
+    const btn = document.getElementById('catch-heart-btn');
+    const padX = 70;
+    const padY = 90;
+    const x = Math.random() * (window.innerWidth - padX * 2) + padX;
+    const y = Math.random() * (window.innerHeight - padY * 2) + padY;
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+  }
+
+  function catchHeart() {
+    gameCaught++;
+    spawnHearts(3);
+    const pill = document.getElementById('game-score-pill');
+    const target = EXPERIENCE_CONFIG.miniGameTargetClicks;
+    pill.textContent = `${gameCaught} / ${target} caught`;
+
+    if (gameCaught >= target) {
+      markActivityDone('minigame');
+      document.getElementById('catch-heart-btn').style.display = 'none';
+      document.getElementById('minigame-title').textContent = "Okay. You passed.";
+      document.getElementById('minigame-desc').innerHTML = "Impressive. You clicked a heart. 😌<br/>Returning to your regularly scheduled letter…";
+      spawnHearts(8);
+      setTimeout(() => {
+        const overlay = document.getElementById('minigame-overlay');
+        overlay.classList.add('fade-out');
+        setTimeout(() => {
+          overlay.style.display = 'none';
+          overlay.classList.remove('fade-out');
+          interactionLocked = false;
+        }, 420);
+      }, 1700);
+    } else {
+      moveHeartRandomly();
+    }
+  }
+
+  /* ── 3. RANDOM QUESTION (CINEMATIC) ──────────────── */
+  function showCinematicQuestion() {
+    interactionLocked = true;
+    const cfg = EXPERIENCE_CONFIG.cinematicQuestion;
+    document.getElementById('cinematic-title').textContent = cfg.title;
+    document.getElementById('cinematic-question').textContent = cfg.question;
+
+    const btnsEl = document.getElementById('cinematic-btns');
+    btnsEl.innerHTML = '';
+    cfg.options.forEach((opt) => {
+      const b = document.createElement('button');
+      b.className = 'popup-btn';
+      b.textContent = opt.label;
+      b.onclick = () => answerCinematic(opt.reply);
+      btnsEl.appendChild(b);
+    });
+
+    document.getElementById('cinematic-overlay').style.display = 'flex';
+  }
+
+  function answerCinematic(replyText) {
+    markActivityDone('cinematic');
+    spawnHearts(4);
+    document.getElementById('cinematic-question').textContent = replyText;
+    document.getElementById('cinematic-btns').innerHTML = '';
+    setTimeout(() => {
+      const overlay = document.getElementById('cinematic-overlay');
+      overlay.classList.add('fade-out');
+      setTimeout(() => {
+        overlay.style.display = 'none';
+        overlay.classList.remove('fade-out');
+        interactionLocked = false;
+      }, 420);
+    }, 1500);
+  }
+
+  /* ── 4. SECRET INTERACTION ───────────────────────── */
+  function openSecret() {
+    interactionLocked = true;
+    document.getElementById('secret-title').textContent = "You found something you're not supposed to find.";
+    document.getElementById('secret-text').innerHTML = "Interesting… 👀<br/>You really do notice the little details, huh?";
+    document.getElementById('secret-btns').innerHTML = `
+      <button class="popup-btn" onclick="secretChoice('guilty')">Maybe 😌</button>
+      <button class="popup-btn" onclick="secretChoice('accident')">Total accident</button>
+    `;
+    document.getElementById('secret-overlay').style.display = 'flex';
+    spawnHearts(4);
+  }
+
+  function secretChoice(choice) {
+    markActivityDone('secret');
+    const text = document.getElementById('secret-text');
+    const btns = document.getElementById('secret-btns');
+    if (choice === 'guilty') {
+      text.innerHTML = "Secret unlocked: you're officially stuck with me as a friend forever. Deal with it 💛";
+    } else {
+      text.innerHTML = "Sure, \"accident\". Either way, you get a bonus heart 💌";
+    }
+    spawnHearts(6);
+    btns.innerHTML = `<button class="popup-btn" onclick="closeSecret()">Back to letter</button>`;
+  }
+
+  function closeSecret() {
+    const overlay = document.getElementById('secret-overlay');
+    overlay.classList.add('fade-out');
+    setTimeout(() => {
+      overlay.style.display = 'none';
+      overlay.classList.remove('fade-out');
+      interactionLocked = false;
+    }, 400);
+  }
+
+  /* ══ ACTIVITIES SIDE TAB ════════════════════════════ */
+  const ACTIVITIES = [
+    {
+      id: 'popup1',
+      name: "Wait... reading this?",
+      desc: "Random pop-up check",
+      run: () => showPopup1()
+    },
+    {
+      id: 'minigame',
+      name: "Catch the heart ❤️",
+      desc: "Completely unnecessary test",
+      run: () => startMiniGame()
+    },
+    {
+      id: 'popup2',
+      name: "Do you like me?",
+      desc: "Quick honest question",
+      run: () => showPopup2()
+    },
+    {
+      id: 'cinematic',
+      name: "Important question.",
+      desc: "Cinematic interruption",
+      run: () => showCinematicQuestion()
+    },
+    {
+      id: 'friendship',
+      name: "Friendship Meter 🤝",
+      desc: "Tap fast to max it out!",
+      run: () => openFriendshipMeter()
+    },
+    {
+      id: 'secret',
+      name: "Hidden Secret 🔍",
+      desc: "Find & unlock the easter egg",
+      run: () => openSecret()
+    },
+    {
+      id: 'wrapped',
+      name: "Two Rooftops & Wrapped 🎁",
+      desc: "Call film & chat wrapped",
+      run: () => showWrappedPopup()
+    }
+  ];
+
+  const completedActivities = new Set();
+
+  function markActivityDone(id) {
+    if (!completedActivities.has(id)) {
+      completedActivities.add(id);
+      renderActivitiesDrawer();
+    }
+  }
+
+  function renderActivitiesDrawer() {
+    const list = document.getElementById('activity-list');
+    const countEl = document.getElementById('activities-count');
+    const progEl = document.getElementById('drawer-progress');
+    if (!list) return;
+
+    const doneCount = completedActivities.size;
+    const totalCount = ACTIVITIES.length;
+    countEl.textContent = `(${doneCount}/${totalCount})`;
+    progEl.textContent = doneCount === totalCount
+      ? `All ${totalCount} completed! 🎉`
+      : `${doneCount} of ${totalCount} completed`;
+
+    list.innerHTML = '';
+    ACTIVITIES.forEach(act => {
+      const isDone = completedActivities.has(act.id);
+      const btn = document.createElement('button');
+      btn.className = 'activity-item' + (isDone ? ' done' : '');
+      btn.onclick = () => {
+        closeActivitiesDrawer();
+        setTimeout(() => act.run(), 220);
+      };
+      btn.innerHTML = `
+        <div class="activity-info">
+          <span class="activity-name">${act.name}</span>
+          <span class="activity-desc">${act.desc}</span>
+        </div>
+        <span class="activity-check">${isDone ? '✓' : ''}</span>
+      `;
+      list.appendChild(btn);
+    });
+  }
+
+  function toggleActivitiesDrawer() {
+    const drawer = document.getElementById('activities-drawer');
+    if (drawer.classList.contains('open')) {
+      closeActivitiesDrawer();
+    } else {
+      renderActivitiesDrawer();
+      drawer.classList.add('open');
+      document.getElementById('activities-backdrop').style.display = 'block';
+    }
+  }
+
+  function closeActivitiesDrawer() {
+    document.getElementById('activities-drawer').classList.remove('open');
+    document.getElementById('activities-backdrop').style.display = 'none';
+  }
+
+  /* ══ FRIENDSHIP METER GAME ══════════════════════════ */
+  let friendshipValue = 0;
+  let friendshipInterval = null;
+  let friendshipWon = false;
+
+  function openFriendshipMeter() {
+    interactionLocked = true;
+    friendshipValue = 0;
+    friendshipWon = false;
+    document.getElementById('friendship-title').textContent = "Friendship Meter 🤝";
+    document.getElementById('friendship-desc').innerHTML = "Tap as fast as you can to max it out!<br/>If you slow down, it drops 👀";
+    document.getElementById('friendship-actions').innerHTML = `<button class="tap-fast-btn" id="friendship-tap-btn" onclick="tapFriendshipMeter()">Tap fast! 💛</button>`;
+    updateFriendshipUI();
+    document.getElementById('friendship-overlay').style.display = 'flex';
+
+    clearInterval(friendshipInterval);
+    friendshipInterval = setInterval(() => {
+      if (friendshipWon) return;
+      // Harder near the top so maxing it out takes real speed
+      let decay = 0.45;
+      if (friendshipValue > 50) decay = 0.75;
+      if (friendshipValue > 80) decay = 1.05;
+      friendshipValue = Math.max(0, friendshipValue - decay);
+      updateFriendshipUI();
+    }, 50);
+  }
+
+  function tapFriendshipMeter() {
+    if (friendshipWon) return;
+    friendshipValue = Math.min(100, friendshipValue + 4.8);
+    updateFriendshipUI();
+
+    if (friendshipValue >= 100) {
+      friendshipWon = true;
+      clearInterval(friendshipInterval);
+      markActivityDone('friendship');
+      spawnHearts(10);
+      document.getElementById('friendship-title').textContent = "100% MAXED OUT! 🔥";
+      document.getElementById('friendship-desc').innerHTML = "Okay fine, certified best friends forever. 💛<br/>Your fingers survived.";
+      document.getElementById('friendship-actions').innerHTML = `<span class="game-score-pill">Completed ✓</span>`;
+    }
+  }
+
+  function updateFriendshipUI() {
+    const fill = document.getElementById('friendship-fill');
+    const pct = document.getElementById('friendship-pct');
+    const lvl = document.getElementById('friendship-level');
+    const rounded = Math.round(friendshipValue);
+
+    fill.style.width = friendshipValue + '%';
+    pct.textContent = rounded + '%';
+
+    if (rounded >= 100) lvl.textContent = "Certified Besties 💛🔥";
+    else if (rounded >= 80) lvl.textContent = "Besties?? Almost!! ✨";
+    else if (rounded >= 55) lvl.textContent = "Actually close 💛";
+    else if (rounded >= 30) lvl.textContent = "Okay, friends 🙂";
+    else if (rounded >= 10) lvl.textContent = "Classmates 👋";
+    else lvl.textContent = "Acquaintances 😐";
+  }
+
+  function closeFriendshipMeter() {
+    clearInterval(friendshipInterval);
+    const overlay = document.getElementById('friendship-overlay');
+    overlay.classList.add('fade-out');
+    setTimeout(() => {
+      overlay.style.display = 'none';
+      overlay.classList.remove('fade-out');
+      interactionLocked = false;
+    }, 400);
+  }
+
+  /* ══ HEARTS ═════════════════════════════════════════ */
+  function spawnHearts(n) {
+    const emojis = ['💛','✨','🌟','💌','🌸'];
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.left = (Math.random() * 80 + 10) + '%';
+        h.style.bottom = '30%';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 3100);
+      }, i * 180);
+    }
+  }
+</script>
+</body>
+</html>
